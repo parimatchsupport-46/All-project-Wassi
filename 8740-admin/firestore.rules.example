@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+    match /complaints/{complaintId} {
+      // Public form can only create a bounded, new Crorebet complaint. Deploy App Check
+      // and server-side abuse prevention as well; rules alone do not prevent spam.
+      allow create: if request.resource.data.keys().hasOnly([
+          'ref','type','userName','mobile','email','code','amount','problem',
+          'problemValue','verifyEmail','imageName','imageThumb','createdAt',
+          'status','createdAtServer'
+        ])
+        && request.resource.data.keys().hasAll([
+          'ref','type','userName','mobile','email','code','amount','problem',
+          'problemValue','imageName','imageThumb','createdAt','status','createdAtServer'
+        ])
+        && request.resource.data.ref is string && request.resource.data.ref.size() <= 80
+        && request.resource.data.type in ['Deposit','Withdrawal','Email Verification']
+        && request.resource.data.userName is string && request.resource.data.userName.size() <= 200
+        && request.resource.data.mobile is string && request.resource.data.mobile.size() <= 40
+        && request.resource.data.email is string && request.resource.data.email.size() <= 254
+        && request.resource.data.code is string && request.resource.data.code.size() <= 200
+        && request.resource.data.amount is string && request.resource.data.amount.size() <= 40
+        && request.resource.data.problem is string && request.resource.data.problem.size() <= 200
+        && request.resource.data.problemValue is string && request.resource.data.problemValue.size() <= 100
+        && (!('verifyEmail' in request.resource.data) || (request.resource.data.verifyEmail is string && request.resource.data.verifyEmail.size() <= 254))
+        && request.resource.data.imageName is string && request.resource.data.imageName.size() <= 255
+        && request.resource.data.imageThumb is string && request.resource.data.imageThumb.size() <= 700000
+        && request.resource.data.createdAt is string && request.resource.data.createdAt.size() <= 40
+        && request.resource.data.createdAtServer == request.time
+        && request.resource.data.status == 'new';
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new','in-progress','resolved'];
+      allow delete: if false;
+    }
+    match /projects/crorebet/settings/liveChat {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['url','updatedAt'])
+        && request.resource.data.url is string
+        && request.resource.data.url.size() <= 2048
+        && request.resource.data.url.matches('https://.+')
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+  }
+}

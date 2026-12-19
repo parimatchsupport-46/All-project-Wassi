@@ -1,18 +1,9 @@
-/* ==========================================================
-   FIREBASE CONFIG — Website (User Portal)
-   ----------------------------------------------------------
-   Firebase Console → Project Settings → Your apps → Web app
-   → "SDK setup and configuration" → Config
-
-   NOTE: admin/js/firebase-config.js me bhi same values
-   honi chahiye (dono copies sync rakho).
-   ========================================================== */
-
+/* Shared Firebase project configuration for the Crorebet website and admin panel. */
 window.FIREBASE_CONFIG = {
-    apiKey: "AIzaSyBLB-VnpnxAas9IuQZQ1j-eMPcDIhodGak",
-    authDomain: "crorebet-main.firebaseapp.com",
-    projectId: "crorebet-main",
-    storageBucket: "crorebet-main.firebasestorage.app",
-    messagingSenderId: "833321035295",
-    appId: "1:833321035295:web:70dde07593d015111cd72a"
+  apiKey: "AIzaSyAK1W1zWnPcmV-SZLzeJO76EJQlAzghL38",
+  authDomain: "all-project-19-18994.firebaseapp.com",
+  projectId: "all-project-19-18994",
+  storageBucket: "all-project-19-18994.firebasestorage.app",
+  messagingSenderId: "643273021750",
+  appId: "1:643273021750:web:88768efd6628cf97dbfb97"
 };

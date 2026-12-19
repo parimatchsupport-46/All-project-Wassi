@@ -44,6 +44,7 @@
         }
     </style>
     <link rel="stylesheet" href="css/official-theme.css">
+    <style>.header { background: #fff !important; }</style>
 </head>
 <body>
 
@@ -263,38 +264,6 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="site-footer">
-        <div class="footer-grid">
-            <div class="footer-col footer-brand">
-                <img src="logo/logo.png" alt="CROREBET Logo">
-                <p>Your trusted help center for fast, friendly and reliable support — whenever you need it.</p>
-            </div>
-
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <a href="index.html">Home</a>
-                <a href="deposit-complaint.html">Deposit Complaint</a>
-                <a href="withdrawal-complaint.html">Withdrawal Complaint</a>
-                <a href="email-complaint.html">Email Verification</a>
-            </div>
-
-            <div class="footer-col">
-                <h4>Company</h4>
-                <a href="about.html">About</a>
-                <a href="terms.html">Terms &amp; Conditions</a>
-            </div>
-
-            <div class="footer-col">
-                <h4>Contact</h4>
-                <p>Available 24/7</p>
-                <p>support@crorebet.com</p>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <span>&copy; <span id="year"></span> CROREBET Help Center. All rights reserved.</span>
-        </div>
-    </footer>
 
     <!-- Firebase SDK (v8 compat) -->
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
@@ -435,6 +404,10 @@
                     return;
                 }
 
+                const submitButton = form.querySelector('[type="submit"]');
+                if (submitButton.disabled) return;
+                submitButton.disabled = true;
+
                 // Generate reference ID: EV-YYMMDD-XXXX
                 const d = new Date();
                 const yy = String(d.getFullYear()).slice(-2);
@@ -446,6 +419,11 @@
 
                 // Save complaint to store
                 crbImageThumb(currentFile, function (thumb) {
+                    if (!thumb) {
+                        submitButton.disabled = false;
+                        alert('Could not process the image. Please try another image.');
+                        return;
+                    }
                     crbAddComplaint({
                         id: 'c' + Date.now() + Math.random().toString(36).slice(2, 7),
                         ref: refCode,
@@ -462,13 +440,17 @@
                         imageThumb: thumb,
                         createdAt: new Date().toISOString(),
                         status: 'new'
+                    }, function (result) {
+                        submitButton.disabled = false;
+                        if (!result || !result.ok) {
+                            alert((result && result.error) || 'Could not send your complaint. Please try again.');
+                            return;
+                        }
+                        form.style.display = 'none';
+                        formSuccess.classList.add('show');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
                     });
                 });
-
-                // Show success
-                form.style.display = 'none';
-                formSuccess.classList.add('show');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
             });
 
             // New complaint

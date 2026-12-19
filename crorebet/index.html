@@ -491,6 +491,20 @@
 
     </style>
     <link rel="stylesheet" href="css/official-theme.css">
+    <style>
+        /* Home-only layout: logo sits immediately beside the menu. */
+        .header { background: #fff !important; justify-content: flex-start; gap: 10px; }
+        .header .menu-btn { margin-right: 0; flex-shrink: 0; }
+        .header .logo-link { position: static; transform: none; padding: 0; }
+        .options-section .card { background: #fff !important; border: 1px solid #e8e8e8 !important; }
+        .options-section .card .btn-yellow { background: #ffc400 !important; color: #111 !important; }
+        .options-section .card .btn-yellow:hover { background: #e5ae00 !important; }
+        @media (min-width: 701px) { .card-container { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+        .live-chat-card { position: relative; }
+        .live-chat-card .btn-yellow::after { content: ''; position: absolute; inset: 0; }
+        .chat-status { text-align: center; color: #8b3b20; margin-top: 14px; font-size: 14px; }
+        .chat-status:empty { display: none; }
+    </style>
 </head>
 <body>
 
@@ -618,7 +632,16 @@
                 <a href="email-complaint.html" class="btn-yellow">Get Help</a>
             </div>
 
+            <div class="card live-chat-card">
+                <svg class="card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M8 10.5h32v22H22l-9 6v-6H8v-22Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M16 19h16M16 25h11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <h3>Live Chat</h3>
+                <button type="button" class="btn-yellow" id="liveChatButton">Get Help</button>
+            </div>
         </div>
+        <p class="chat-status" id="liveChatStatus" role="status" aria-live="polite"></p>
     </section>
 
     <!-- ==========================================
@@ -719,6 +742,12 @@
         </div>
     </footer>
 
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/live-chat.js"></script>
     <script>
         (function () {
             const menuBtn = document.getElementById('menuBtn');

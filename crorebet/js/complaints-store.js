@@ -44,35 +44,19 @@
     window.crbAddComplaint = function (complaint, cb) {
         complaint.createdAt = complaint.createdAt || new Date().toISOString();
         complaint.status = complaint.status || 'new';
-
-        /* ---------- FIRESTORE ---------- */
-        if (fb()) {
-            var payload = Object.assign({}, complaint);
-            delete payload.id;
-
-            /* Firestore timestamp (keeps ordering correct) */
-            payload.createdAtServer = firebase.firestore.FieldValue.serverTimestamp();
-
-            fb().db.collection(COLLECTION).add(payload)
-                .then(function (ref) {
-                    if (cb) cb({ ok: true, mode: 'firestore', id: ref.id });
-                })
-                .catch(function (err) {
-                    console.error('Firestore add failed:', err);
-                    /* fall back to local so the user doesn't lose the complaint */
-                    var list = lsGet();
-                    list.unshift(complaint);
-                    lsSave(list);
-                    if (cb) cb({ ok: true, mode: 'local-fallback', error: err.message });
-                });
+        if (!fb()) {
+            if (cb) cb({ ok: false, error: 'The support service is unavailable. Please try again.' });
             return;
         }
-
-        /* ---------- LOCAL ---------- */
-        var list = lsGet();
-        list.unshift(complaint);
-        var ok = lsSave(list);
-        if (cb) cb({ ok: ok, mode: 'local' });
+        var payload = Object.assign({}, complaint);
+        delete payload.id;
+        payload.createdAtServer = firebase.firestore.FieldValue.serverTimestamp();
+        fb().db.collection(COLLECTION).add(payload).then(function (ref) {
+            if (cb) cb({ ok: true, mode: 'firestore', id: ref.id });
+        }).catch(function (err) {
+            console.error('Firestore add failed:', err);
+            if (cb) cb({ ok: false, error: 'Could not send your complaint. Please try again.' });
+        });
     };
 
     /* ======================================================
