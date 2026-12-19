@@ -15,7 +15,7 @@
 - Use Coolicons (https://github.com/krystonschwarze/coolicons.git) if needed for icons.
 - Crorebet is the first managed project; future projects will need separate data models and access rules.
 - Crorebet's Live Chat destination is configured in the admin panel. The website reads the HTTPS URL from Firestore document `projects/crorebet/settings/liveChat`, field `url`; configure public read and restricted admin write access with Firebase Security Rules before enabling it.
-- The user has now requested a working React + Vite admin and a shared Firebase project. Use project `all-project-19-18994` for both the Crorebet site and admin; Firebase-side authentication, admin claims and security rules must be configured before live access works.
+- The user has now requested a working React + Vite admin and a shared Firebase project. Use project `all-project-19-18994` for both the Crorebet site and admin; Firebase-side authentication and security rules must be configured before live access works.
 - Admin design should be iOS-inspired, clean, softly 3D, and light mode only.
 - The 8740 Admin logo is the Coolicons rocket icon supplied by the user, displayed in green. Use consistent native-sized icons in the panel.
 - Admin dashboard project cards show Parimatch, Crorebet and Statkbet as demo placeholders; the user will provide real logos later. These cards are not live project integrations.
@@ -26,4 +26,4 @@
 - Use a balanced mix of rounded and sharper card shapes; buttons should have crisp colours and only slightly rounded corners. Home project cards should be full-width, one per line, with room for project details.
 - Home project cards should be larger than regular cards and show clear project details and status: green dot = active, red = inactive, amber = problem. No real project status monitoring is currently implemented; show status as unknown rather than inventing it.
 - The admin Settings page needs Telegram channel notifications for new complaints/requests, configured by bot token and chat ID. Telegram integration is not connected yet; a future implementation requires a trusted server/backend to store secrets and send notifications, not browser-side bot tokens.
-- Admin login uses Firebase Authentication; the Firebase web configuration is not a login. Require admin authorization and Firestore rules. Firebase setup and security details belong in `8740-admin/FIREBASE_SETUP.md`.
+- Admin login uses Firebase Authentication; the authorized Firebase user UID is `rAgVao9W4sPqQ7XwnaThRRsCv422`. The Firebase web configuration and UID are not login credentials. Enforce this UID with Firestore rules as well as the UI. Firebase setup and security details belong in `8740-admin/FIREBASE_SETUP.md`.

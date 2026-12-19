@@ -6,23 +6,8 @@ Both the Crorebet website (`crorebet/js/firebase-config.js`) and the React admin
 1. In Firebase Console, confirm that the specified web app and **Cloud Firestore** exist, and enable **Authentication → Sign-in method → Email/Password**.
 2. Under Authentication → Users, create the administrator's own email/password. Do not put passwords in source code. These credentials are different from the web app's Firebase config.
 3. Add each deployed admin domain to Authentication → Settings → Authorized domains. Firebase Auth must permit the actual preview/deployment domain as well. Host the admin on HTTPS.
-4. Grant `admin: true` as a custom claim to the selected user from a trusted, administrator-controlled environment using Firebase Admin SDK. Example from an appropriately authenticated Node.js server, never the browser:
-
-   ```js
-   // npm install firebase-admin; configure Google application default credentials
-   const { initializeApp, applicationDefault } = require('firebase-admin/app');
-   const { getAuth } = require('firebase-admin/auth');
-   initializeApp({ credential: applicationDefault(), projectId: 'all-project-19-18994' });
-   // Obtain the UID from Firebase Authentication; preserve any other existing claims.
-   async function grantAdmin(uid) {
-     const user = await getAuth().getUser(uid);
-     await getAuth().setCustomUserClaims(uid, { ...(user.customClaims || {}), admin: true });
-   }
-   // Call grantAdmin with the real UID in the trusted environment.
-   ```
-
-   The user must sign in again after their claim is changed. Client-side checks are for UX only; enforce the claim with Firestore Rules.
-5. Review `firestore.rules.example`, adapt it to all of your existing apps/rules and test using the Firebase Emulator Suite before deploying it in the Firebase Console. It restricts complaint reads/status updates to accounts with the admin claim and permits public creation and public Live Chat URL reads. It is an example, **not deployed by this repository**. Do not overwrite existing rules without checking their effects. Test all three forms, unauthorized access, admin access, status updates and Live Chat.
+4. The administrator UID supplied by the user is `rAgVao9W4sPqQ7XwnaThRRsCv422`. The React app checks this UID after Firebase sign-in. **This client check is not security:** the example Firestore Rules also check this UID. Review and deploy appropriately adapted rules so other Firebase users cannot read complaints or change settings. Sign in using the email and password assigned to this Firebase user; the UID and Firebase web config are not login credentials.
+5. Review `firestore.rules.example`, adapt it to all of your existing apps/rules and test using the Firebase Emulator Suite before deploying it in the Firebase Console. It restricts complaint reads/status updates to the authorized UID and permits public creation and public Live Chat URL reads. It is an example, **not deployed by this repository**. Do not overwrite existing rules without checking their effects. Test all three forms, unauthorized access, admin access, status updates and Live Chat.
 6. App Check, rate limiting, audit logging and server-side validation/abuse prevention are recommended: allowing unauthenticated complaint creation can be abused. Do not deploy publicly before a security review.
 
 ## Data paths
@@ -35,4 +20,4 @@ Both the Crorebet website (`crorebet/js/firebase-config.js`) and the React admin
 Not implemented/connected yet. A trusted backend or Cloud Function must securely store the Telegram bot token (e.g. Secret Manager) and send messages when a new complaint is created. Give the bot permission to post in the target channel. Add authorization for changing chat settings, deduplication, retries and message privacy protections. Do not put bot tokens in the website, admin JavaScript, public Firestore documents or this repository.
 
 ## Run / deploy admin
-From `8740-admin`, run `npm install`, then `npm run dev`; use the printed local/preview address. `npm run build` creates the production bundle. Deploy `8740-admin` as a separate Vite app; configure SPA fallback routing (a Vercel rewrite is included). Both apps should use the same Firebase project. Firebase account creation, custom claims, Firestore rules, authorized domains and Telegram are not changed automatically by this repository.
+From `8740-admin`, run `npm install`, then `npm run dev`; use the printed local/preview address. `npm run build` creates the production bundle. Deploy `8740-admin` as a separate Vite app; configure SPA fallback routing (a Vercel rewrite is included). Both apps should use the same Firebase project. Firebase account creation, Firestore rules, authorized domains and Telegram are not changed automatically by this repository.
