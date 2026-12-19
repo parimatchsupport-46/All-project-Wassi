@@ -1,5 +1,5 @@
 export const projects = [
-  {id:'parimatch',name:'Parimatch',initial:'P',placeholder:true},
+  {id:'parimatch',name:'Parimatch',initial:'P'},
   {id:'crorebet',name:'Crorebet',initial:'C'},
   {id:'statkbet',name:'Statkbet',initial:'S',placeholder:true}
 ];

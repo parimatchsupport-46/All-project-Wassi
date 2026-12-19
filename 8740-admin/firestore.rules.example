@@ -4,6 +4,50 @@ service cloud.firestore {
     function isAdmin() {
       return request.auth != null && request.auth.uid == 'rAgVao9W4sPqQ7XwnaThRRsCv422';
     }
+    function validParimatchFile(f) {
+      return f is map && f.keys().hasOnly(['name','path','contentType','size'])
+        && f.keys().hasAll(['name','path','contentType','size'])
+        && f.name is string && f.name.size() <= 255
+        && f.path is string && f.path.matches('parimatch-attachments/[0-9a-f-]{36}/[0-9a-f-]{36}')
+        && f.contentType in ['image/jpeg','image/png','image/webp','image/gif','application/pdf']
+        && f.size is int && f.size > 0 && f.size <= 4194304;
+    }
+    function validParimatchFiles(f) {
+      return f is map && f.keys().hasOnly(['paymentImage','issueImage','aadharFront','aadharBack','bankStatement'])
+        && (!('paymentImage' in f) || validParimatchFile(f.paymentImage))
+        && (!('issueImage' in f) || validParimatchFile(f.issueImage))
+        && (!('aadharFront' in f) || validParimatchFile(f.aadharFront))
+        && (!('aadharBack' in f) || validParimatchFile(f.aadharBack))
+        && (!('bankStatement' in f) || validParimatchFile(f.bankStatement));
+    }
+    function validParimatchDetails(d) {
+      return d is map && d.keys().hasOnly(['userName','mobile','code','email','depositAmount','withdrawalAmount','message'])
+        && d.keys().hasAll(['userName','mobile','code','email'])
+        && d.userName is string && d.userName.size() <= 200
+        && d.mobile is string && d.mobile.size() <= 40
+        && d.code is string && d.code.size() <= 200
+        && d.email is string && d.email.size() <= 254
+        && (!('depositAmount' in d) || (d.depositAmount is string && d.depositAmount.size() <= 40))
+        && (!('withdrawalAmount' in d) || (d.withdrawalAmount is string && d.withdrawalAmount.size() <= 40))
+        && (!('message' in d) || (d.message is string && d.message.size() <= 4000));
+    }
+    match /parimatch_complaints/{complaintId} {
+      allow create: if request.resource.data.keys().hasOnly(['ref','type','title','details','files','createdAt','createdAtServer','status'])
+        && request.resource.data.keys().hasAll(['ref','type','title','details','files','createdAt','createdAtServer','status'])
+        && request.resource.data.ref is string && request.resource.data.ref.size() <= 80
+        && request.resource.data.title is string && request.resource.data.title.size() <= 200
+        && request.resource.data.type in ['Bank Statement','Bonus','Deposit','KYC','Live Chat','Withdrawal Unlock','Withdrawal']
+        && validParimatchDetails(request.resource.data.details)
+        && validParimatchFiles(request.resource.data.files)
+        && request.resource.data.createdAt is string && request.resource.data.createdAt.size() <= 40
+        && request.resource.data.createdAtServer == request.time
+        && request.resource.data.status == 'new';
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new','in-progress','resolved'];
+      allow delete: if false;
+    }
     match /complaints/{complaintId} {
       // Public form can only create a bounded, new Crorebet complaint. Deploy App Check
       // and server-side abuse prevention as well; rules alone do not prevent spam.
