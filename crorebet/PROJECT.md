@@ -10,3 +10,9 @@
 5. Payment image ki thumbnail save hoti hai, original file nahi.
 
 Complaint forms mein password ki jagah Code field rakhi gayi hai. Purane records mein sensitive password ho sakta hai.
+
+## Complaint feedback
+1. Submit karne par button mein kam se kam 2 second loading dikhegi. Server slow ho to response aane tak loading rahegi.
+2. Success sirf server confirm hone par; error par form data nahi mitata.
+3. Success/error popup 3 second mein band hota hai aur neeche time ki line dikhti hai.
+4. Ye changes deploy hone ke baad hi live website par dikhenge.

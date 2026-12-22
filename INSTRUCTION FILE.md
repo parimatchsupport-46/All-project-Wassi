@@ -67,3 +67,13 @@ Ye file project ki important details, user ki requirements aur kaam karne ke rul
 2. Railway/R2 plan superseded: VPS private filesystem par images aur PostgreSQL me complaint details. Admin me image preview/download aur sab submitted fields chahiye. PDF/other files user ke current use case me nahi chahiye.
 3. Backup/export/delete aur Telegram user ke future directions tak deferred hain. Backup ke bina data loss ka risk batayein. Code local update hua; production deploy aur real end-to-end test pending hai.
 4. Crorebet original image bheje; 5 MB per image server limit, Parimatch existing 4 MB limit. Project isolation aur private admin access banaye rakhein.
+5. VPS par Node 24, private system user wassi aur PostgreSQL database/role wassi set up hue; real app/HTTPS deploy abhi baaki hai. Public upload dependency file-type ko 22.4.0+ me upgrade karein; Node >=22 required.
+
+## 9. Har file change ki reporting
+Jab bhi workspace mein koi file create, update, move ya delete ho, response ke end par saari affected files ke exact paths aur action saaf list karein. Kisi connected service ya user se karwaye jaane wale changes ko workspace changes se alag batayein. Updated ZIP ko list me shamil karein.
+
+## 10. Workflow visual guide
+User ke liye `workflow/index.html` mein single-file, light-mode, responsive animated visual guide rakhein. Teen cards: Crorebet, Parimatch, aur Statkbet (abhi future placeholder), plus shared admin. Flow ki animation sirf illustration hai, live monitoring nahi. Project connection ya production testing bina verify kiye complete na batayein.
+
+## 11. Crorebet complaint feedback
+Deposit, Withdrawal aur Email Verification forms mein successful validation ke baad submit button par minimum 2 second loading spinner ho. Agar actual server response 2 second se zyada le, loading response tak chale; success sirf confirmed save par dikhe. Failure par form data bana rahe aur retry ho sake. Har complaint-page error/success popup side se iOS-style open/close ho, 3 second mein automatically close ho, closing progress line aur manual close ho; repeated errors har baar dikhni chahiye.

@@ -44,6 +44,7 @@
         }
     </style>
     <link rel="stylesheet" href="css/official-theme.css">
+    <link rel="stylesheet" href="css/complaint-feedback.css">
     <style>.header { background: #fff !important; }</style>
 </head>
 <body>
@@ -227,19 +228,6 @@
                     </button>
                 </div>
             </form>
-
-            <!-- SUCCESS MESSAGE -->
-            <div class="form-success" id="formSuccess">
-                <div class="succ-icon">&#10003;</div>
-                <h2>Complaint Submitted!</h2>
-                <p>Thank you for reaching out. Our support team has received your withdrawal complaint and will review it shortly.</p>
-                <div class="ref-id" id="refId">REF: WD-000000</div>
-                <div class="succ-actions">
-                    <a href="index.html" class="btn-outline">Back to Home</a>
-                    <button type="button" class="btn-solid-link" id="newComplaint">New Complaint</button>
-                </div>
-            </div>
-
         </div>
 
         <p class="form-help">
@@ -258,6 +246,7 @@
     <script src="js/firebase-init.js"></script>
     <script src="js/backend-config.js"></script>
     <script src="js/complaints-store.js"></script>
+    <script src="js/complaint-feedback.js"></script>
     <script>
         (function () {
             /* ---------- Menu ---------- */
@@ -318,7 +307,10 @@
             function showFile(file) {
                 if (!file) return;
                 if (file.size > MAX_SIZE) {
-                    alert('File is too large. Please upload an image smaller than 5 MB.');
+                    crbFeedback.error('File is too large. Please upload an image smaller than 5 MB.');
+                    currentFile = null;
+                    filePreview.classList.remove('show');
+                    previewImg.src = '';
                     fileInput.value = '';
                     return;
                 }
@@ -372,27 +364,28 @@
 
             /* ---------- Form Submit ---------- */
             const form = document.getElementById('complaintForm');
-            const formSuccess = document.getElementById('formSuccess');
-            const refId = document.getElementById('refId');
 
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
 
                 // Basic validation
                 if (!form.checkValidity()) {
-                    form.reportValidity();
+                    crbFeedback.error('Please fill in all required fields correctly.');
+                    const invalid = form.querySelector(':invalid');
+                    if (invalid && invalid.type !== 'file') invalid.focus();
                     return;
                 }
 
                 if (!currentFile) {
-                    alert('Please upload your payment image.');
+                    crbFeedback.error('Please upload your payment image.');
                     uploadZone.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     return;
                 }
 
                 const submitButton = form.querySelector('[type="submit"]');
                 if (submitButton.disabled) return;
-                submitButton.disabled = true;
+                const finishLoading = crbFeedback.begin(submitButton);
+                if (!finishLoading) return;
 
                 // Generate reference ID: WD-YYMMDD-XXXX
                 const d = new Date();
@@ -401,14 +394,12 @@
                 const dd = String(d.getDate()).padStart(2, '0');
                 const rand = String(Math.floor(1000 + Math.random() * 9000));
                 const refCode = 'WD-' + yy + mm + dd + '-' + rand;
-                refId.textContent = 'REF: ' + refCode;
 
                 // Save complaint to store
                 const problemSel = document.getElementById('problem');
                 crbImageThumb(currentFile, function (thumb) {
                     if (!thumb) {
-                        submitButton.disabled = false;
-                        alert('Could not process the image. Please try another image.');
+                        finishLoading(function () { crbFeedback.error('Could not process the image. Please try another image.'); });
                         return;
                     }
                     crbAddComplaint({
@@ -428,27 +419,19 @@
                         createdAt: new Date().toISOString(),
                         status: 'new'
                     }, function (result) {
-                        submitButton.disabled = false;
-                        if (!result || !result.ok) {
-                            alert((result && result.error) || 'Could not send your complaint. Please try again.');
-                            return;
-                        }
-                        form.style.display = 'none';
-                        formSuccess.classList.add('show');
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        finishLoading(function () {
+                            if (!result || !result.ok) {
+                                crbFeedback.error((result && result.error) || 'Could not send your complaint. Please try again.');
+                                return;
+                            }
+                            form.reset();
+                            currentFile = null;
+                            filePreview.classList.remove('show');
+                            previewImg.src = '';
+                            crbFeedback.success('Your request was sent. Reference: ' + refCode);
+                        });
                     });
                 });
-            });
-
-            // New complaint
-            document.getElementById('newComplaint').addEventListener('click', function () {
-                form.reset();
-                currentFile = null;
-                filePreview.classList.remove('show');
-                previewImg.src = '';
-                formSuccess.classList.remove('show');
-                form.style.display = '';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
             });
 
             /* ---------- Year ---------- */
