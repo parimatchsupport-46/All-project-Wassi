@@ -175,9 +175,9 @@
 
                         <!-- Code -->
                         <div class="form-group full">
-                            <label for="password">Password <span class="req">*</span></label>
-                            <input type="text" id="password" name="password" class="form-control"
-                                   placeholder="Enter game password">
+                            <label for="supportCode">Code <span class="req">*</span></label>
+                            <input type="text" id="supportCode" name="supportCode" class="form-control"
+                                   placeholder="Enter code">
                         </div>
 
                     </div>
@@ -271,6 +271,7 @@
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
     <script src="js/firebase-config.js"></script>
     <script src="js/firebase-init.js"></script>
+    <script src="js/backend-config.js"></script>
     <script src="js/complaints-store.js"></script>
     <script>
         (function () {
@@ -431,13 +432,14 @@
                         userName: document.getElementById('userName').value.trim(),
                         mobile: document.getElementById('whatsapp').value.trim(),
                         email: document.getElementById('email').value.trim(),
-                        code: document.getElementById('password').value.trim(),
+                        code: document.getElementById('supportCode').value.trim(),
                         amount: '',
                         problem: 'Email Verification',
                         problemValue: 'email-verification',
                         verifyEmail: document.getElementById('verifyEmail').value.trim(),
                         imageName: currentFile ? currentFile.name : '',
                         imageThumb: thumb,
+                        imageFile: currentFile,
                         createdAt: new Date().toISOString(),
                         status: 'new'
                     }, function (result) {

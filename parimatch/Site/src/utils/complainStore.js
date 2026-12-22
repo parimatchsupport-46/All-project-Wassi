@@ -24,6 +24,20 @@ export async function fileToBase64(file) {
   return new Promise((resolve,reject)=>{ const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('Unable to read file.'));r.readAsDataURL(file) })
 }
 export async function saveComplain(entry) {
+  const base=(import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
+  if (base) {
+    const form=new FormData()
+    form.append('payload',JSON.stringify({project:'parimatch',type:entry.type,title:entry.title,ref:entry.id,details:entry.details,fileLabels:Object.keys(entry.files||{})}))
+    for (const value of Object.values(entry.files||{})) {
+      const blob=value instanceof File?value:await (await fetch(value.data)).blob()
+      form.append('files',blob,value.name||'attachment')
+    }
+    const response=await fetch(base+'/api/complaints',{method:'POST',body:form})
+    const result=await response.json().catch(()=>({}))
+    if(!response.ok) throw new Error(result.error||'Could not submit complaint.')
+    try {const receipts=getComplains();receipts.unshift({id:result.id,type:entry.type,title:entry.title,createdAt:entry.createdAt,details:{},files:{}});localStorage.setItem(KEY,JSON.stringify(receipts.slice(0,50)));window.dispatchEvent(new Event('complains-updated'))} catch {}
+    return result
+  }
   const uploadId=crypto.randomUUID(), files={}
   for (const [key,value] of Object.entries(entry.files || {})) {
     const blob=value instanceof File ? value : await (await fetch(value.data)).blob()

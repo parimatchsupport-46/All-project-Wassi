@@ -42,6 +42,27 @@
        ADD COMPLAINT
        ====================================================== */
     window.crbAddComplaint = function (complaint, cb) {
+        var base = String(window.RAILWAY_API_BASE_URL || '').replace(/\/$/, '');
+        if (base) {
+            (async function () {
+                var form = new FormData();
+                var payload = { project:'crorebet', type:complaint.type, ref:complaint.ref, details: {
+                    userName:complaint.userName, mobile:complaint.mobile, email:complaint.email,
+                    code:complaint.code, amount:complaint.amount, problem:complaint.problem,
+                    problemValue:complaint.problemValue, verifyEmail:complaint.verifyEmail || ''
+                }, fileLabels:['attachment']};
+                form.append('payload', JSON.stringify(payload));
+                if (complaint.imageFile || complaint.imageThumb) {
+                    var blob = complaint.imageFile || await (await fetch(complaint.imageThumb)).blob();
+                    form.append('files', blob, complaint.imageName || 'attachment.jpg');
+                }
+                var response = await fetch(base + '/api/complaints', { method:'POST', body:form });
+                var result = await response.json().catch(function () { return {}; });
+                if (!response.ok) throw new Error(result.error || 'Could not send complaint.');
+                if (cb) cb({ ok:true, mode:'backend', id:result.id });
+            })().catch(function (error) { if (cb) cb({ok:false, error:error.message || 'Could not send complaint.'}); });
+            return;
+        }
         complaint.createdAt = complaint.createdAt || new Date().toISOString();
         complaint.status = complaint.status || 'new';
         if (!fb()) {
@@ -50,6 +71,7 @@
         }
         var payload = Object.assign({}, complaint);
         delete payload.id;
+        delete payload.imageFile;
         payload.createdAtServer = firebase.firestore.FieldValue.serverTimestamp();
         fb().db.collection(COLLECTION).add(payload).then(function (ref) {
             if (cb) cb({ ok: true, mode: 'firestore', id: ref.id });
