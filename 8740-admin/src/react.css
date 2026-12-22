@@ -3,3 +3,5 @@
 .back-button svg{flex-shrink:0}.back-button:hover{background:#edf3ff;border-color:#a9c0ed}.back-button:active{transform:translateY(1px)}.back-button:focus-visible{outline:3px solid #86a8fa;outline-offset:3px}
 /* Parimatch's actual interface uses a black and bright-yellow palette. */
 .project-parimatch{border-left-color:#1c1d20}.project-parimatch .project-placeholder{background:#f5ff00;color:#111}.project-tag-parimatch{background:#202124;color:#f5ff00}
+
+.project-starkbet{border-left-color:#ff9f00}.project-starkbet .project-placeholder{background:#fff2dc;color:#9a5900}.project-tag-starkbet{background:#fff2dc;color:#9a5900}

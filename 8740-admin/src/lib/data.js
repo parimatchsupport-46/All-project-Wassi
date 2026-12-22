@@ -1,7 +1,7 @@
 export const projects = [
   {id:'parimatch',name:'Parimatch',initial:'P'},
   {id:'crorebet',name:'Crorebet',initial:'C'},
-  {id:'statkbet',name:'Statkbet',initial:'S',placeholder:true}
+  {id:'starkbet',name:'StarkBet',initial:'S'}
 ];
 export const displayStatus = s => ({new:'New','in-progress':'In progress',resolved:'Resolved'}[s] || 'New');
 export const statusClass = s => ['new','in-progress','resolved'].includes(s)?s:'new';

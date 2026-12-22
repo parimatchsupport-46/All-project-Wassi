@@ -77,3 +77,9 @@ User ke liye `workflow/index.html` mein single-file, light-mode, responsive anim
 
 ## 11. Crorebet complaint feedback
 Deposit, Withdrawal aur Email Verification forms mein successful validation ke baad submit button par minimum 2 second loading spinner ho. Agar actual server response 2 second se zyada le, loading response tak chale; success sirf confirmed save par dikhe. Failure par form data bana rahe aur retry ho sake. Har complaint-page error/success popup side se iOS-style open/close ho, 3 second mein automatically close ho, closing progress line aur manual close ho; repeated errors har baar dikhni chahiye.
+
+
+## StarkBet — latest requirements
+- `starkbet/` Parimatch se separate project hai. User logo supplied; homepage banner pending; favicon baad mein add karna hai.
+- `https://stark-bet.bet/` ka visual reference: purple header/theme, orange actions aur white/light surfaces. User ne ye colours match karne ko kaha hai; supplied logo use karein. Banner user se pending, favicon deferred.
+- Project data separate rahe. Complaint backend explicit configuration aur updated VPS/admin deployment ke baad hi work karega; real end-to-end testing abhi pending hai. Chat local demo hai, real support nahi.

@@ -17,7 +17,7 @@ import './react.css';
 
 const Context=createContext(null);export const useApp=()=>useContext(Context);
 function App(){
- const [authState,setAuthState]=useState({loading:true,user:null});const [items,setItems]=useState([]);const [loadState,setLoadState]=useState('loading');const [sourceStates,setSourceStates]=useState({crorebet:'loading',parimatch:'loading'});const [toast,setToast]=useState(null);
+ const [authState,setAuthState]=useState({loading:true,user:null});const [items,setItems]=useState([]);const [loadState,setLoadState]=useState('loading');const [sourceStates,setSourceStates]=useState({crorebet:'loading',parimatch:'loading',starkbet:'not-connected'});const [toast,setToast]=useState(null);
  const notify=useCallback((text,kind='error')=>setToast({text,kind,id:Date.now()}),[]);
  useEffect(()=>{if(!toast)return;let t=setTimeout(()=>setToast(null),3500);return()=>clearTimeout(t)},[toast]);
  useEffect(()=>{if(usesBackend)return;return onAuthStateChanged(auth,async user=>{if(!user){setAuthState({loading:false,user:null});return}try{if(user.uid!=='rAgVao9W4sPqQ7XwnaThRRsCv422'){await signOut(auth);notify('This account does not have admin access.');return}setAuthState({loading:false,user})}catch(e){await signOut(auth);notify('Could not verify admin access.')} })},[notify]);
@@ -29,16 +29,16 @@ function App(){
  useEffect(()=>{
   if(usesBackend){
     if(!authState.user){setItems([]);setLoadState('loading');return}
-    let active=true;async function load(){try{const response=await api('/api/admin/complaints');const data=await response.json();if(active){setItems(data.map(normalizeComplaint));setSourceStates({crorebet:'ready',parimatch:'ready'});setLoadState('ready')}}catch(e){if(active){setLoadState('error');setSourceStates({crorebet:'error',parimatch:'error'});notify(e.message)}}}
+    let active=true;async function load(){try{const response=await api('/api/admin/complaints');const data=await response.json();if(active){setItems(data.map(normalizeComplaint));setSourceStates({crorebet:'ready',parimatch:'ready',starkbet:'ready'});setLoadState('ready')}}catch(e){if(active){setLoadState('error');setSourceStates({crorebet:'error',parimatch:'error',starkbet:'error'});notify(e.message)}}}
     setLoadState('loading');load();const timer=setInterval(load,15000);return()=>{active=false;clearInterval(timer)};
   }
-  if(!authState.user){setItems([]);setLoadState('loading');setSourceStates({crorebet:'loading',parimatch:'loading'});return}
-  let snapshots={crorebet:[],parimatch:[]},states={crorebet:'loading',parimatch:'loading'};
+  if(!authState.user){setItems([]);setLoadState('loading');setSourceStates({crorebet:'loading',parimatch:'loading',starkbet:'not-connected'});return}
+  let snapshots={crorebet:[],parimatch:[]},states={crorebet:'loading',parimatch:'loading',starkbet:'not-connected'};
   setLoadState('loading');setSourceStates({...states});
   function refresh(){
     setSourceStates({...states});
     setItems([...snapshots.crorebet,...snapshots.parimatch].sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0)));
-    const values=Object.values(states);
+    const values=[states.crorebet,states.parimatch];
     setLoadState(values.includes('loading')?'loading':values.every(s=>s==='error')?'error':'ready');
   }
   const sources=[['crorebet','complaints'],['parimatch','parimatch_complaints']];

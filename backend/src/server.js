@@ -45,7 +45,7 @@ app.post('/api/logout',admin,wrap(async(req,res)=>{await pool.query('DELETE FROM
 app.get('/api/session',admin,(_req,res)=>res.set('Cache-Control','no-store').json({email:ADMIN_EMAIL}));
 app.post('/api/complaints',submitLimit,upload.array('files',5),wrap(async(req,res)=>{
  let input;try{input=JSON.parse(req.body.payload||'')}catch{return res.status(400).json({error:'Invalid complaint.'})}
- if(!['crorebet','parimatch'].includes(input.project)||typeof input.type!=='string'||input.type.length>100||typeof input.ref!=='string'||input.ref.length>100)return res.status(400).json({error:'Invalid complaint.'});
+ if(!['crorebet','parimatch','starkbet'].includes(input.project)||typeof input.type!=='string'||input.type.length>100||typeof input.ref!=='string'||input.ref.length>100)return res.status(400).json({error:'Invalid complaint.'});
  let details;try{details=cleanDetails(input.details)}catch(e){return res.status(400).json({error:e.message})}
  const id=randomUUID(),stored=[];try{
   let fileIndex=0;for(const file of req.files||[]){const label=Array.isArray(input.fileLabels)?String(input.fileLabels[fileIndex++]||'attachment').slice(0,60):'attachment';const kind=await fileTypeFromBuffer(file.buffer);if(!kind||!['image/jpeg','image/png','image/gif','image/webp','application/pdf'].includes(kind.mime))throw Object.assign(new Error('Only JPEG, PNG, GIF, WebP and PDF files are allowed.'),{status:400});const key=`${id}/${randomUUID()}`;await mkdir(path.join(uploadRoot,id),{recursive:true,mode:0o700});await writeFile(filePath(key),file.buffer,{flag:'wx',mode:0o600});stored.push({id:randomUUID(),key,label,name:file.originalname.slice(0,180),mime:kind.mime,size:file.size})}
