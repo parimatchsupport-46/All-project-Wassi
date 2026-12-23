@@ -9,3 +9,5 @@ Parimatch layout se banaya gaya alag project. Logo aur favicon user ne diye hain
 4. `npm install` aur `npm run dev -- --host 0.0.0.0` se local preview chala sakte hain.
 
 5. Loading screen white background, grey circle, purple rotating arc aur white background par readable StarkBet logo use karti hai.
+
+6. Home options: Deposit, Withdrawal, Identity Verification aur Live Chat. Icons Coolicons inline SVG hain (MIT license `COOLICONS-LICENSE.txt`). Identity form mein Code aur Aadhaar front/back images hain; backend configuration aur live test pending hain.

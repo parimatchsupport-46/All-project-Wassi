@@ -906,3 +906,6 @@ footer,.side-menu,.card,.panel,.swap-loader-overlay,.swap-loader-backdrop { back
 .stark-banner-placeholder { min-height:180px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:6px; padding:28px; text-align:center; background:linear-gradient(125deg,#210052,#5500cc); color:#fff; }
 .stark-banner-placeholder strong { color:#fff; font-size:1.2rem; } .stark-banner-placeholder small { color:#e4d6ff; font-size:.85rem; }
 input:focus,textarea:focus,select:focus { border-color:#5500cc; box-shadow:0 0 0 3px rgba(85,0,204,.12); }
+
+/* Coolicons: scalable vector icons for StarkBet support options. */
+svg.problem-icon { width:44px; height:44px; color:#5500cc; flex-shrink:0; }

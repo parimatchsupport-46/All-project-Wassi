@@ -1,14 +1,12 @@
 import { Link } from 'react-router-dom'
 import Header from '../components/Header'
+import ProblemIcon from '../components/ProblemIcon'
 
 const problems = [
-  { title: 'Deposit Problem', icon: '/site/icons-options/deposit.svg', to: '/site/deposit-complain' },
-  { title: 'Withdrawal Problem', icon: '/site/icons-options/withdrawal.svg', to: '/site/withdrawal-complain' },
-  { title: 'KYC Problem', icon: '/site/icons-options/kyc.svg', to: '/site/kyc-complain' },
-  { title: 'Unlock Withdrawal', icon: '/site/icons-options/unlock-withdrawal.svg', to: '/site/unlock-withdrawal-complain' },
-  { title: 'Bonus Problem', icon: '/site/icons-options/bonus.svg', to: '/site/bonus-complain' },
-  { title: 'Bank Statement Problem', icon: '/site/icons-options/bank-statement.svg', to: '/site/bank-statement-complain' },
-  { title: 'Live Chat', icon: '/site/icons-options/live-chat.svg', to: '/site/live-chat' },
+  { title: 'Deposit Problem', icon: 'deposit', to: '/site/deposit-complain' },
+  { title: 'Withdrawal Problem', icon: 'withdrawal', to: '/site/withdrawal-complain' },
+  { title: 'Identity Verification', icon: 'identity', to: '/site/identity-verification' },
+  { title: 'Live Chat', icon: 'chat', to: '/site/live-chat' },
 ]
 
 export default function SupportHome() {
@@ -24,7 +22,7 @@ export default function SupportHome() {
 
         {problems.map((p) => (
           <div key={p.title} className="card problem-card">
-            <img className="problem-icon" src={p.icon} alt={p.title} />
+            <ProblemIcon name={p.icon} />
             <div className="problem-title">{p.title}</div>
             <Link className="btn primary" to={p.to}>{p.title === "Live Chat" ? "Live Chat" : "Complain Now"}</Link>
           </div>

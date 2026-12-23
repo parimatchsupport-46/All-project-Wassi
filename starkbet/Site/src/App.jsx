@@ -12,6 +12,7 @@ import BankStatementComplain from './pages/complains/BankStatementComplain'
 import UnlockWithdrawalComplain from './pages/complains/UnlockWithdrawalComplain'
 import ChatPage from './pages/chat-page/ChatPage'
 import KycComplain from './pages/complains/KycComplain'
+import IdentityVerification from './pages/complains/IdentityVerification'
 
 
 function RouteLoader() {
@@ -57,6 +58,7 @@ export default function App() {
       <Route path="/bank-statement-complain" element={<BankStatementComplain />} />
       <Route path="/unlock-withdrawal-complain" element={<UnlockWithdrawalComplain />} />
       <Route path="/kyc-complain" element={<KycComplain />} />
+      <Route path="/identity-verification" element={<IdentityVerification />} />
       <Route path="/live-chat" element={<ChatPage />} />
 
       {/* legacy .html redirects for complain pages */}

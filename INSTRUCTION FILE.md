@@ -90,3 +90,8 @@ Deposit, Withdrawal aur Email Verification forms mein successful validation ke b
 ## ROCKET UP admin — latest
 - Shared admin ka visible naam aur installable mobile PWA naam ROCKET UP hai. Existing folder `8740-admin/` aur session key compatible rehni chahiye.
 - Android Chrome aur iPhone/iPad Safari se home screen installation support ho; HTTPS deployment required. Admin private complaint data aur attachments service worker mein cache na hon. Offline mein sirf connection message ho. Live deployment aur real-device install verification pending hai.
+
+
+## StarkBet options and identity form — latest
+- StarkBet home options sirf Deposit Problem, Withdrawal Problem, Identity Verification aur Live Chat hain. KYC Problem, Unlock Withdrawal, Bonus Problem aur Bank Statement Problem home se remove hain.
+- Options ke liye Coolicons repo ke scalable inline SVG icons use karein. Identity Verification form screenshot reference: user name, email, mobile, separate Code (password nahi), Aadhaar front aur back images. Form appearance existing StarkBet theme mein rahe. User se bina specify kiye extra limit ya functionality claim na karein.
