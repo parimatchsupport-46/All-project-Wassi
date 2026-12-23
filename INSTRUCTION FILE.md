@@ -97,3 +97,8 @@ Deposit, Withdrawal aur Email Verification forms mein successful validation ke b
 - Options ke liye Coolicons repo ke scalable inline SVG icons use karein. Identity Verification form screenshot reference: user name, email, mobile, separate Code (password nahi), Aadhaar front aur back images. Form appearance existing StarkBet theme mein rahe. User se bina specify kiye extra limit ya functionality claim na karein.
 
 - StarkBet loader ka circle aur beech ka logo pichhle size se 25% chhota rakhein; banner ko theme ke hisaab se edit karke laga diya hai.
+
+
+## Crorebet React + Vite — latest
+- Crorebet ko React + Vite multi-page build mein convert karein, lekin UI aur current behaviour bilkul preserve rahe. React parsed templates `crorebet/src/templates/` mein hain; current DOM-based interaction handlers `src/behaviors/` mein preserved hain. Ye fully declarative React rewrite nahi hai.
+- Active CSS aur data/backend config `crorebet/public/static/` mein hain; original root folders aur `legacy-source/` reference ke liye preserve hain. Backend URL ka active file `crorebet/public/static/js/backend-config.js` hai. Live deployment aur real backend testing verify kiye bina complete na kahen.

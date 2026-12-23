@@ -1,18 +1,25 @@
-> **Latest:** HeavenCloud VPS + private disk setup chosen. Railway/R2 instructions below are historical; live migration/deployment and full testing remain pending. See backend/README.md.
+# Crorebet — React + Vite
 
-# Crorebet Project
+Crorebet ke 6 pages React se render hote hain aur Vite multi-page build use karte hain. UI ko purane version jaisa rakhne ke liye original HTML markup ko React elements mein parse kiya gaya hai. Menu, FAQ, complaint validation, feedback aur submit ke existing DOM-based handlers aur data layer preserve kiye gaye hain; ye abhi poori tarah React state/components mein rewrite nahi hue.
 
-## Zaroori details
-1. Project ki files isi `crorebet/` folder mein hain.
-2. Railway backend ke liye code tayyar hai. API URL set hone tak website purana shared Firebase project use karti hai.
-3. Railway mode mein nayi complaints backend ke PostgreSQL mein jayengi. Firebase fallback mein collection `complaints` hai. Shared admin `8740-admin/` mein hai.
-4. Live Chat link admin panel ki Settings se set hota hai. Railway mode ke liye backend aur admin access setup hona zaroori hai.
-5. Payment image ki thumbnail save hoti hai, original file nahi.
+## Tablet / Termux par local run
+1. `cd crorebet`
+2. `npm ci`
+3. `npm run dev`
+4. Local Vite address kholen. Production build ke liye `npm run build` aur build check ke liye `npm run preview`.
 
-Complaint forms mein password ki jagah Code field rakhi gayi hai. Purane records mein sensitive password ho sakta hai.
+## Files samjhein
+- `src/templates/` — 6 pages ka visible markup.
+- `src/behaviors/` — pages ke existing interaction handlers.
+- `src/main.jsx` — React rendering aur page selection.
+- `public/static/css/` — live Vite pages ki CSS.
+- `public/static/js/` — active Firebase, backend, storage aur feedback scripts. Home Live Chat handler `src/behaviors/index.js` mein hai; static `live-chat.js` purani copy hai.
+- `public/banner/`, `public/icons/`, `public/logo/`, `public/favicon/` — active Vite assets.
+- `legacy-source/` aur purane root asset folders — purane source ka reference/backup; Vite pages ki active copy `public/` mein hai. In duplicates ko edit karne se Vite version automatically update nahi hota.
 
-## Complaint feedback
-1. Submit karne par button mein kam se kam 2 second loading dikhegi. Server slow ho to response aane tak loading rahegi.
-2. Success sirf server confirm hone par; error par form data nahi mitata.
-3. Success/error popup 3 second mein band hota hai aur neeche time ki line dikhti hai.
-4. Ye changes deploy hone ke baad hi live website par dikhenge.
+## Backend aur deployment
+1. VPS backend ke HTTPS address ko production se pehle `public/static/js/backend-config.js` mein set karein; is file mein sirf public API origin hona chahiye, credentials nahi. Blank hone par existing Firebase fallback use hota hai; bina connected service ke successful submit claim nahi hota.
+2. Vercel mein Root Directory `crorebet`, framework Vite aur build output `dist` rakhein. Saare existing `.html` URLs bhi build hote hain.
+3. Shared ROCKET UP admin aur backend alag hain. Local mock tests real VPS deployment ya real complaint storage ka proof nahi hain. Real submission, original image, private admin preview/download aur Live Chat ko deployment ke baad test karein.
+4. Forms ki feedback: minimum 2-second loading, server confirm hone par hi success, aur error par form data preserve hota hai.
+5. Code field account password nahi hai. Purane records ke legacy passwords ko Code na samjhein.
