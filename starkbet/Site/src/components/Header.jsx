@@ -12,7 +12,7 @@ export default function Header({ showMenu = false }) {
       <header className="page-header">
         <div className="header-inner">
           <img className="logo-icon" src="/logo/logo.webp" alt="StarkBet Support logo" />
-          <div className="logo-text">StarkBet Support</div>
+          <div className="logo-text">Support</div>
         </div>
       </header>
     )
@@ -23,7 +23,7 @@ export default function Header({ showMenu = false }) {
       <header className="page-header">
         <div className="header-inner">
           <img className="logo-icon" src="/logo/logo.webp" alt="StarkBet Support logo" />
-          <div className="logo-text">StarkBet Support</div>
+          <div className="logo-text">Support</div>
           <button
             className="menu-btn"
             type="button"
@@ -44,7 +44,6 @@ export default function Header({ showMenu = false }) {
       <nav className={`side-menu ${open ? 'open' : ''}`} aria-label="Menu">
         <div className="side-menu-head">
           <img src="/logo/logo.webp" alt="" />
-          <span>StarkBet Support</span>
           <button className="side-close" type="button" aria-label="Close menu" onClick={() => setOpen(false)}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18" />

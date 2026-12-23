@@ -80,6 +80,8 @@ Deposit, Withdrawal aur Email Verification forms mein successful validation ke b
 
 
 ## StarkBet — latest requirements
-- `starkbet/` Parimatch se separate project hai. User logo supplied; homepage banner pending; favicon baad mein add karna hai.
-- `https://stark-bet.bet/` ka visual reference: purple header/theme, orange actions aur white/light surfaces. User ne ye colours match karne ko kaha hai; supplied logo use karein. Banner user se pending, favicon deferred.
+- `starkbet/` Parimatch se separate project hai. User logo aur favicon supplied aur add hain; homepage banner pending hai. Header mein logo ke saath sirf Support text; menu header mein sirf logo, extra brand text nahi. Logo comfortable size mein ho.
+- `https://stark-bet.bet/` ka visual reference: purple header/theme, orange actions aur white/light surfaces. User ne ye colours match karne ko kaha hai; supplied logo use karein. Banner user se pending hai.
 - Project data separate rahe. Complaint backend explicit configuration aur updated VPS/admin deployment ke baad hi work karega; real end-to-end testing abhi pending hai. Chat local demo hai, real support nahi.
+
+- StarkBet loading screen: user ke sample ke mutabik white background, halka grey circle, 1-second purple rotating arc aur center StarkBet logo ho; purana polygon/swap animation remove hai. Reduced motion prefer karne par animation disabled ho.
