@@ -620,7 +620,7 @@ body.intro-active { overflow: hidden; }
 /* StarkBet circular loading animation */
 .swap-loader-backdrop { position:fixed; inset:0; z-index:10000; background:#fff; }
 .swap-loader-overlay { position:relative; width:100%; height:100%; }
-.swap-loader { display:block; width:100%; height:100%; }
+.swap-loader { display:block; width:100%; height:100%; transform:scale(.75); }
 .stark-loader-arc { transform-origin:540px 540px; animation:stark-loader-spin 1s linear infinite; }
 @keyframes stark-loader-spin { to { transform:rotate(360deg); } }
 .swap-loader-inline { display:flex; flex-direction:column; align-items:center; gap:8px; }

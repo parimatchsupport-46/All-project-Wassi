@@ -95,3 +95,5 @@ Deposit, Withdrawal aur Email Verification forms mein successful validation ke b
 ## StarkBet options and identity form — latest
 - StarkBet home options sirf Deposit Problem, Withdrawal Problem, Identity Verification aur Live Chat hain. KYC Problem, Unlock Withdrawal, Bonus Problem aur Bank Statement Problem home se remove hain.
 - Options ke liye Coolicons repo ke scalable inline SVG icons use karein. Identity Verification form screenshot reference: user name, email, mobile, separate Code (password nahi), Aadhaar front aur back images. Form appearance existing StarkBet theme mein rahe. User se bina specify kiye extra limit ya functionality claim na karein.
+
+- StarkBet loader ka circle aur beech ka logo pichhle size se 25% chhota rakhein; banner file milne par theme ke hisaab se edit karke lagana hai.
