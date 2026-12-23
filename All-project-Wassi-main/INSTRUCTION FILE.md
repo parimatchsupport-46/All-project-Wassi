@@ -1,0 +1,104 @@
+# Instruction File
+
+Ye file project ki important details, user ki requirements aur kaam karne ke rules ke liye hai. Har naye kaam se pehle ise dekhein. User ki nayi instruction purani instruction ko badalti hai to is file ko bhi update karein.
+
+## 1. Repository aur folder rules
+1. Main repository: https://github.com/parimatchsupport-46/All-project-Wassi.git
+2. Har project ka apna alag folder aur uski apni files hongi.
+3. `crorebet/` Crorebet project hai. `parimatch/` Parimatch project hai.
+4. Parimatch repository: https://github.com/parimatchsupport-46/parimatch-main-8740.git
+5. Sabhi projects ke liye shared admin panel alag `8740-admin/` folder mein hai. Purane project-specific admin panels hata diye gaye hain.
+6. Future mein aur projects add ho sakte hain. Kisi naye project ko live connected ya active bina verify kiye na batayen.
+
+## 2. Documentation rules
+1. Har project, shared admin, Firebase setup, Firestore rules aur Storage rules ki alag MD files rakhein. Firebase setup aur rules ki MD files root mein isi Instruction File ke saath rakhein.
+2. MD files easy Hinglish mein, simple words aur step-by-step likhein. Extra aur unused details na rakhein.
+3. Zaroori documents:
+   - Crorebet: `crorebet/PROJECT.md`
+   - Parimatch: `parimatch/PROJECT.md`
+   - Admin: `8740-admin/ADMIN.md`
+   - Railway setup: `RAILWAY_SETUP.md`
+   - Firebase fallback setup: `FIREBASE_SETUP.md`
+   - Firestore rules: `FIRESTORE_RULES.md`
+   - Storage rules: `STORAGE_RULES.md`
+4. Firebase rules change hon to `.example` rules aur unki MD files dono update karein. Repository ke rules ko live published rules na samjhein jab tak verify na ho.
+5. Jab files create, update, rename ya delete hon, reply ke end mein unki list dein.
+6. Root mein `ALL_PROJECTS_LATEST.zip` rakhein. Har code ya documentation change ke baad ise latest files se dobara banayein; dependencies, build output, Git history aur ZIP khud include na karein.
+
+## 3. Shared backend aur security
+1. Railway backend aur Cloudflare R2 use karna hai; setup `RAILWAY_SETUP.md` mein hai. API URL set aur deploy hone tak existing Firebase path rahega; purana data automatically migrate nahi hota.
+2. Railway mode mein alag backend admin login hoga. Firebase fallback mein authorized UID `rAgVao9W4sPqQ7XwnaThRRsCv422` hai. Dono logins alag hain.
+3. Admin access backend par enforce karna hai; Firebase fallback ke rules bhi restricted hon. Passwords, bot tokens aur private keys code ya MD files mein na rakhein.
+4. Firestore/Storage rules publish karne, live data, Vercel deployment ya login test hone ka claim tabhi karein jab sach mein verify ho.
+5. Private complaint details aur identity documents public na hon. Public uploads ke liye production se pehle security aur abuse protection review zaroori hai.
+6. User ke kehne par Crorebet aur Parimatch ke complaint forms mein password ki jagah alag Code field rakhi gayi hai. Purane records mein sensitive password ho sakta hai.
+
+## 4. Admin panel requirements
+1. Admin React + Vite mein hai; alag pages ki alag files hon. Mobile screen ke liye app jaisa, clean, clear aur light-mode-only iOS-inspired design rakhein.
+2. Colours clear aur vibrant hon; UI feeka na lage. Cards mein jahan suitable ho rounded aur jahan suitable ho thoda sharp shape rakhein. Buttons thode rounded, lekin sharp style ke hon.
+3. Icons consistent aur native-size hon. Zaroorat par Coolicons use karein: https://github.com/krystonschwarze/coolicons.git. Admin logo user ka diya hua rocket icon green colour mein ho.
+4. Home par project cards full-width aur ek ke neeche ek hon; project name, requests ka bada count aur new requests saaf dikhein. Project ke actual UI ke hisaab se colour rakhein. Real logos user baad mein dega.
+5. Project status ke liye green = active, red = inactive aur orange = problem hai. Live monitoring abhi implement nahi hui, isliye real status unknown hi dikhayen.
+6. Recent complaints ke saath project name dikhana hai. Har project ke form mein submit hui relevant details aur attachments uski admin Information screen mein dikhni chahiye. Future project ke fields ko alag se map aur test karein.
+7. Mobile number, email aur alag Code field ke saath Copy action aur copied hone ka feedback ho. Password ko Code ke naam se treat na karein.
+8. Errors action ke time side se slide hone wale popup mein dikhein. Extra aur duplicate text na ho; scrolling jitni ho sake kam ho.
+9. Telegram future mein use karna hai, abhi implement nahi hai. Backup/export/delete features ke details user baad mein batayega; abhi unhein na banayen.
+
+## 5. Crorebet requirements
+1. Home options: Deposit Problem, Withdrawal Problem, Email Verification aur Live Chat.
+2. Home header aur option cards white hon; Get Help buttons pehle wale yellow colour mein hon. Logo menu button ke right side ho.
+3. Complaint pages ke headers white hon. Home ke footer sections complaint pages par na dikhein.
+4. Live Chat redirect URL shared admin ki Settings se set hoga; configured backend mode mein website backend se padhegi.
+5. Crorebet ki existing Firebase complaints `complaints` collection mein hain. Website image ki thumbnail bhejti hai, original upload nahi.
+
+## 6. Parimatch requirements
+1. Parimatch ka code `parimatch/` mein rakhein. `Site/` support website, `Blog/` landing website aur root `src/` combined website hai.
+2. Password field ki jagah Code field hai. Railway mode mein nayi complaints backend aur Cloudflare R2 par jayengi; fallback Firebase mein purani collection `parimatch_complaints` hai.
+3. Old admin panel remove kar diya gaya hai; shared `8740-admin/` use hoga.
+4. Live Railway use ke liye backend aur R2 setup, API URL set, websites deploy aur end-to-end test karna zaroori hai. Old data automatically migrate nahi hota.
+
+## 7. Railway ke liye nayi requirements
+1. Railway backend, PostgreSQL text data aur private Cloudflare R2 par images/PDF use honge. User ka andaza 5 GB se kam total data hai.
+2. Storage monthly reset nahi hoti. Backup/export aur delete ka admin UI user ke future instructions ke baad banega. Telegram bhi future mein.
+3. Abhi priority nayi project complaints aur documents ko admin mein dikhana hai. Login aur files sirf authorized admin ke liye hon. Deployment aur end-to-end test hone par hi live kahein.
+
+## 8. HeavenCloud VPS aur complaint images — latest
+1. User ne HeavenCloud India Budget 4GB monthly VPS buy kiya; Ubuntu 24.04 LTS installed, PostgreSQL 16 cluster online. api.wassi-server.online DNS VPS par resolve ho raha hai. Login credentials/OTP/SSH keys kabhi chat ya Git me store na karein.
+2. Railway/R2 plan superseded: VPS private filesystem par images aur PostgreSQL me complaint details. Admin me image preview/download aur sab submitted fields chahiye. PDF/other files user ke current use case me nahi chahiye.
+3. Backup/export/delete aur Telegram user ke future directions tak deferred hain. Backup ke bina data loss ka risk batayein. Code local update hua; production deploy aur real end-to-end test pending hai.
+4. Crorebet original image bheje; 5 MB per image server limit, Parimatch existing 4 MB limit. Project isolation aur private admin access banaye rakhein.
+5. VPS par Node 24, private system user wassi aur PostgreSQL database/role wassi set up hue; real app/HTTPS deploy abhi baaki hai. Public upload dependency file-type ko 22.4.0+ me upgrade karein; Node >=22 required.
+
+## 9. Har file change ki reporting
+Jab bhi workspace mein koi file create, update, move ya delete ho, response ke end par saari affected files ke exact paths aur action saaf list karein. Kisi connected service ya user se karwaye jaane wale changes ko workspace changes se alag batayein. Updated ZIP ko list me shamil karein.
+
+## 10. Workflow visual guide
+User ke liye `workflow/index.html` mein single-file, light-mode, responsive animated visual guide rakhein. Teen cards: Crorebet, Parimatch, aur Statkbet (abhi future placeholder), plus shared admin. Flow ki animation sirf illustration hai, live monitoring nahi. Project connection ya production testing bina verify kiye complete na batayein.
+
+## 11. Crorebet complaint feedback
+Deposit, Withdrawal aur Email Verification forms mein successful validation ke baad submit button par minimum 2 second loading spinner ho. Agar actual server response 2 second se zyada le, loading response tak chale; success sirf confirmed save par dikhe. Failure par form data bana rahe aur retry ho sake. Har complaint-page error/success popup side se iOS-style open/close ho, 3 second mein automatically close ho, closing progress line aur manual close ho; repeated errors har baar dikhni chahiye.
+
+
+## StarkBet — latest requirements
+- `starkbet/` Parimatch se separate project hai. User logo, favicon aur banner supplied aur add hain; banner project ki purple-orange theme ke hisaab se edit kiya gaya hai. Header mein logo ke saath sirf Support text; menu header mein sirf logo, extra brand text nahi. Logo comfortable size mein ho.
+- `https://stark-bet.bet/` ka visual reference: purple header/theme, orange actions aur white/light surfaces. User ne ye colours match karne ko kaha hai; supplied logo use karein. Banner user se mila aur theme ke hisaab se edit karke add kiya gaya hai.
+- Project data separate rahe. Complaint backend explicit configuration aur updated VPS/admin deployment ke baad hi work karega; real end-to-end testing abhi pending hai. Chat local demo hai, real support nahi.
+
+- StarkBet loading screen: user ke sample ke mutabik white background, halka grey circle, 1-second purple rotating arc aur center StarkBet logo ho; purana polygon/swap animation remove hai. Reduced motion prefer karne par animation disabled ho.
+
+
+## ROCKET UP admin — latest
+- Shared admin ka visible naam aur installable mobile PWA naam ROCKET UP hai. Existing folder `8740-admin/` aur session key compatible rehni chahiye.
+- Android Chrome aur iPhone/iPad Safari se home screen installation support ho; HTTPS deployment required. Admin private complaint data aur attachments service worker mein cache na hon. Offline mein sirf connection message ho. Live deployment aur real-device install verification pending hai.
+
+
+## StarkBet options and identity form — latest
+- StarkBet home options sirf Deposit Problem, Withdrawal Problem, Identity Verification aur Live Chat hain. KYC Problem, Unlock Withdrawal, Bonus Problem aur Bank Statement Problem home se remove hain.
+- Options ke liye Coolicons repo ke scalable inline SVG icons use karein. Identity Verification form screenshot reference: user name, email, mobile, separate Code (password nahi), Aadhaar front aur back images. Form appearance existing StarkBet theme mein rahe. User se bina specify kiye extra limit ya functionality claim na karein.
+
+- StarkBet loader ka circle aur beech ka logo pichhle size se 25% chhota rakhein; banner ko theme ke hisaab se edit karke laga diya hai.
+
+
+## Crorebet React + Vite — latest
+- Crorebet ko React + Vite multi-page build mein convert karein, lekin UI aur current behaviour bilkul preserve rahe. React parsed templates `crorebet/src/templates/` mein hain; current DOM-based interaction handlers `src/behaviors/` mein preserved hain. Ye fully declarative React rewrite nahi hai.
+- Active CSS aur data/backend config `crorebet/public/static/` mein hain; original root folders aur `legacy-source/` reference ke liye preserve hain. Backend URL ka active file `crorebet/public/static/js/backend-config.js` hai. Live deployment aur real backend testing verify kiye bina complete na kahen.

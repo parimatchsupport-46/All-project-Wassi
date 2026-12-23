@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CROREBET Support Center</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <meta name="theme-color" content="#ffc400">
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Body Styling */
+        body {
+            background-color: #ffffff; 
+            color: #333;
+        }
+
+        /* Header Styling */
+        .header {
+            width: 100%;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #f0f0f0;
+            position: sticky;
+            top: 0;
+            background-color: #ffffff;
+            z-index: 100;
+        }
+
+        .header .logo-link {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .header img {
+            max-height: 50px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Menu Toggle Button (Right Side) */
+        .menu-btn {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 46px;
+            height: 46px;
+            padding: 12px 10px;
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .menu-btn:hover {
+            background-color: #f7f7f7;
+            border-color: #d0d0d0;
+        }
+
+        .menu-btn span {
+            display: block;
+            width: 100%;
+            height: 2.5px;
+            background-color: #222;
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Animate hamburger to X when open */
+        .menu-btn.active {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .menu-btn.active span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+
+        .menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-btn.active span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        /* Sidebar Menu (Slides in from Left) */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 300px;
+            max-width: 85%;
+            height: 100%;
+            background-color: #ffffff;
+            box-shadow: 2px 0 20px rgba(0, 0, 0, 0.15);
+            transform: translateX(-100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .sidebar-header img {
+            max-height: 40px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .sidebar-close {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            line-height: 1;
+            color: #666;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .sidebar-close:hover {
+            background-color: #f2f2f2;
+            color: #000;
+        }
+
+        .sidebar-nav {
+            padding: 15px 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 24px;
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+            font-weight: 500;
+            border-left: 4px solid transparent;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .sidebar-nav a:hover {
+            background-color: #fff8e6;
+            border-left-color: #FFA500;
+            color: #000;
+        }
+
+        .sidebar-nav a .nav-icon {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        /* Dark overlay behind sidebar */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+            z-index: 999;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Prevent page scroll when menu is open */
+        body.no-scroll {
+            overflow: hidden;
+        }
+
+        /* Banner Styling */
+        .banner-section {
+            width: 100%;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 5%;
+            text-align: center;
+        }
+
+        .banner-section img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px; 
+            /* Agar banner image pe border chahiye toh ye un-comment kar sakte ho: border: 1px solid #e0e0e0; */
+        }
+
+        /* Cards Container Styling */
+        .options-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 5%;
+        }
+
+        /* Heading below banner */
+        .options-title {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 30px;
+            letter-spacing: 0.2px;
+        }
+
+        @media (max-width: 600px) {
+            .options-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* Individual Card Styling (2D Clean Look) */
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0; 
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03); 
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Icons inside card */
+        .card .card-icon {
+            width: 60px; /* Icon ka size aap yaha se bada chhota kar sakte ho */
+            height: 60px;
+            margin-bottom: 20px;
+            object-fit: contain;
+        }
+
+        /* Problem Text */
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #222;
+        }
+
+        /* Yellow Button Styling */
+        .btn-yellow {
+            display: inline-block;
+            background-color: #FFA500; 
+            color: #000000; 
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px; 
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-yellow:hover {
+            background-color: #e69300; 
+        }
+
+        /* ============================================
+           EXTRA SECTIONS — Home Page ko interesting banane ke liye
+           ============================================ */
+
+        .section-pad {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 70px 5%;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-head h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .section-head p {
+            color: #666;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .section-head .accent {
+            color: #FFA500;
+        }
+
+        /* --- 4. FAQ Accordion --- */
+        .faq-section {
+            background: #fff;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            border: 1px solid #e8e8e8;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.25s ease;
+        }
+
+        .faq-item.open {
+            border-color: #FFA500;
+        }
+
+        .faq-q {
+            width: 100%;
+            background: #fff;
+            border: none;
+            text-align: left;
+            padding: 18px 22px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #222;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            font-family: inherit;
+            transition: background-color 0.2s ease;
+        }
+
+        .faq-q:hover {
+            background-color: #fafafa;
+        }
+
+        .faq-q .faq-icon {
+            flex-shrink: 0;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #fff5e0;
+            color: #FFA500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            font-weight: 700;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            background: #FFA500;
+            color: #fff;
+        }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+
+        .faq-a p {
+            padding: 0 22px 20px;
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+
+        /* --- Footer (Black Theme) --- */
+        .site-footer {
+            background: #141414;
+            color: #aaa;
+            padding: 50px 5% 0;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 35px;
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: #ffffff;
+            font-size: 0.98rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .footer-col p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #999;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #999;
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 5px 0;
+            transition: color 0.2s ease;
+        }
+
+        .footer-col a:hover {
+            color: #FFA500;
+        }
+
+        .footer-brand img {
+            max-height: 44px;
+            margin-bottom: 14px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2a2a2a;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.84rem;
+            color: #777;
+        }
+
+        @media (max-width: 600px) {
+            .section-pad {
+                padding: 50px 5%;
+            }
+
+            .section-head h2 {
+                font-size: 1.5rem;
+            }
+
+        }
+
+    </style>
+    <link rel="stylesheet" href="/static/css/official-theme.css">
+    <style>
+        /* Home-only layout: logo sits immediately beside the menu. */
+        .header { background: #fff !important; justify-content: flex-start; gap: 10px; }
+        .header .menu-btn { margin-right: 0; flex-shrink: 0; }
+        .header .logo-link { position: static; transform: none; padding: 0; }
+        .options-section .card { background: #fff !important; border: 1px solid #e8e8e8 !important; }
+        .options-section .card .btn-yellow { background: #ffc400 !important; color: #111 !important; }
+        .options-section .card .btn-yellow:hover { background: #e5ae00 !important; }
+        @media (min-width: 701px) { .card-container { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+        .live-chat-card { position: relative; }
+        .live-chat-card .btn-yellow::after { content: ''; position: absolute; inset: 0; }
+        .chat-status { text-align: center; color: #8b3b20; margin-top: 14px; font-size: 14px; }
+        .chat-status:empty { display: none; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="/static/js/firebase-config.js"></script>
+<script src="/static/js/firebase-init.js"></script>
+<script src="/static/js/backend-config.js"></script>
+    <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

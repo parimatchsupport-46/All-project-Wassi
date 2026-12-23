@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification — CROREBET Help Center</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <meta name="theme-color" content="#ffc400">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        /* Page hero hata diya — form ko top se proper spacing do */
+        .page-wrap {
+            padding-top: 55px;
+        }
+
+        .form-intro-simple {
+            padding-bottom: 24px;
+            margin-bottom: 28px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .form-intro-simple h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            letter-spacing: -0.2px;
+        }
+
+        @media (max-width: 600px) {
+            .page-wrap {
+                padding-top: 35px;
+            }
+
+            .form-intro-simple h2 {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/static/css/official-theme.css">
+    <link rel="stylesheet" href="/static/css/complaint-feedback.css">
+    <style>.header { background: #fff !important; }</style>
+</head>
+<body>
+    <div id="root"></div>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="/static/js/firebase-config.js"></script>
+<script src="/static/js/firebase-init.js"></script>
+<script src="/static/js/backend-config.js"></script>
+<script src="/static/js/complaints-store.js"></script>
+<script src="/static/js/complaint-feedback.js"></script>
+    <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

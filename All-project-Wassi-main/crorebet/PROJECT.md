@@ -1,0 +1,25 @@
+# Crorebet — React + Vite
+
+Crorebet ke 6 pages React se render hote hain aur Vite multi-page build use karte hain. UI ko purane version jaisa rakhne ke liye original HTML markup ko React elements mein parse kiya gaya hai. Menu, FAQ, complaint validation, feedback aur submit ke existing DOM-based handlers aur data layer preserve kiye gaye hain; ye abhi poori tarah React state/components mein rewrite nahi hue.
+
+## Tablet / Termux par local run
+1. `cd crorebet`
+2. `npm ci`
+3. `npm run dev`
+4. Local Vite address kholen. Production build ke liye `npm run build` aur build check ke liye `npm run preview`.
+
+## Files samjhein
+- `src/templates/` — 6 pages ka visible markup.
+- `src/behaviors/` — pages ke existing interaction handlers.
+- `src/main.jsx` — React rendering aur page selection.
+- `public/static/css/` — live Vite pages ki CSS.
+- `public/static/js/` — active Firebase, backend, storage aur feedback scripts. Home Live Chat handler `src/behaviors/index.js` mein hai; static `live-chat.js` purani copy hai.
+- `public/banner/`, `public/icons/`, `public/logo/`, `public/favicon/` — active Vite assets.
+- `legacy-source/` aur purane root asset folders — purane source ka reference/backup; Vite pages ki active copy `public/` mein hai. In duplicates ko edit karne se Vite version automatically update nahi hota.
+
+## Backend aur deployment
+1. VPS backend ke HTTPS address ko production se pehle `public/static/js/backend-config.js` mein set karein; is file mein sirf public API origin hona chahiye, credentials nahi. Blank hone par existing Firebase fallback use hota hai; bina connected service ke successful submit claim nahi hota.
+2. Vercel mein Root Directory `crorebet`, framework Vite aur build output `dist` rakhein. Saare existing `.html` URLs bhi build hote hain.
+3. Shared ROCKET UP admin aur backend alag hain. Local mock tests real VPS deployment ya real complaint storage ka proof nahi hain. Real submission, original image, private admin preview/download aur Live Chat ko deployment ke baad test karein.
+4. Forms ki feedback: minimum 2-second loading, server confirm hone par hi success, aur error par form data preserve hota hai.
+5. Code field account password nahi hai. Purane records ke legacy passwords ko Code na samjhein.
