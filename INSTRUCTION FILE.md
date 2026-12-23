@@ -85,3 +85,8 @@ Deposit, Withdrawal aur Email Verification forms mein successful validation ke b
 - Project data separate rahe. Complaint backend explicit configuration aur updated VPS/admin deployment ke baad hi work karega; real end-to-end testing abhi pending hai. Chat local demo hai, real support nahi.
 
 - StarkBet loading screen: user ke sample ke mutabik white background, halka grey circle, 1-second purple rotating arc aur center StarkBet logo ho; purana polygon/swap animation remove hai. Reduced motion prefer karne par animation disabled ho.
+
+
+## ROCKET UP admin — latest
+- Shared admin ka visible naam aur installable mobile PWA naam ROCKET UP hai. Existing folder `8740-admin/` aur session key compatible rehni chahiye.
+- Android Chrome aur iPhone/iPad Safari se home screen installation support ho; HTTPS deployment required. Admin private complaint data aur attachments service worker mein cache na hon. Offline mein sirf connection message ho. Live deployment aur real-device install verification pending hai.
