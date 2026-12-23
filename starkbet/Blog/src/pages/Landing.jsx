@@ -8,7 +8,7 @@ export default function Landing() {
       <Header />
       <main className="container landing">
         <div className="card banner-wrapper">
-          <div className="stark-banner-placeholder"><strong>StarkBet Support</strong><small>We are here to help you</small></div>
+          <img src="/banner/starkbet-support.png" alt="StarkBet Support: help with deposits, withdrawals and identity verification" />
         </div>
 
         <section className="panel content">

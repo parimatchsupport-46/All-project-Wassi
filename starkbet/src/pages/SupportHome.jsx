@@ -15,7 +15,7 @@ export default function SupportHome() {
       <Header showMenu />
       <main className="container site">
         <div className="card banner-wrapper">
-          <div className="stark-banner-placeholder"><strong>StarkBet Support</strong><small>We are here to help you</small></div>
+          <img src="/banner/starkbet-support.png" alt="StarkBet Support: help with deposits, withdrawals and identity verification" />
         </div>
 
         <div className="problem-heading">Select Your Problem</div>

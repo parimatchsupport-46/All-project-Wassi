@@ -1,6 +1,6 @@
 # StarkBet Project
 
-Parimatch layout se banaya gaya alag project. Logo aur favicon user ne diye hain; banner abhi pending hai. Reference `https://stark-bet.bet/` ke purple header, orange actions aur light surfaces se theme match kiya hai.
+Parimatch layout se banaya gaya alag project. Logo, favicon aur banner user ne diye hain; banner purple-orange theme mein edit kiya gaya hai. Reference `https://stark-bet.bet/` ke purple header, orange actions aur light surfaces se theme match kiya hai.
 
 ## Important
 1. `Site/` support site aur root combined site hain; har project ka alag data hai.

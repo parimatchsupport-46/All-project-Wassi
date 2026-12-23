@@ -80,8 +80,8 @@ Deposit, Withdrawal aur Email Verification forms mein successful validation ke b
 
 
 ## StarkBet — latest requirements
-- `starkbet/` Parimatch se separate project hai. User logo aur favicon supplied aur add hain; homepage banner pending hai. Header mein logo ke saath sirf Support text; menu header mein sirf logo, extra brand text nahi. Logo comfortable size mein ho.
-- `https://stark-bet.bet/` ka visual reference: purple header/theme, orange actions aur white/light surfaces. User ne ye colours match karne ko kaha hai; supplied logo use karein. Banner user se pending hai.
+- `starkbet/` Parimatch se separate project hai. User logo, favicon aur banner supplied aur add hain; banner project ki purple-orange theme ke hisaab se edit kiya gaya hai. Header mein logo ke saath sirf Support text; menu header mein sirf logo, extra brand text nahi. Logo comfortable size mein ho.
+- `https://stark-bet.bet/` ka visual reference: purple header/theme, orange actions aur white/light surfaces. User ne ye colours match karne ko kaha hai; supplied logo use karein. Banner user se mila aur theme ke hisaab se edit karke add kiya gaya hai.
 - Project data separate rahe. Complaint backend explicit configuration aur updated VPS/admin deployment ke baad hi work karega; real end-to-end testing abhi pending hai. Chat local demo hai, real support nahi.
 
 - StarkBet loading screen: user ke sample ke mutabik white background, halka grey circle, 1-second purple rotating arc aur center StarkBet logo ho; purana polygon/swap animation remove hai. Reduced motion prefer karne par animation disabled ho.
@@ -96,4 +96,4 @@ Deposit, Withdrawal aur Email Verification forms mein successful validation ke b
 - StarkBet home options sirf Deposit Problem, Withdrawal Problem, Identity Verification aur Live Chat hain. KYC Problem, Unlock Withdrawal, Bonus Problem aur Bank Statement Problem home se remove hain.
 - Options ke liye Coolicons repo ke scalable inline SVG icons use karein. Identity Verification form screenshot reference: user name, email, mobile, separate Code (password nahi), Aadhaar front aur back images. Form appearance existing StarkBet theme mein rahe. User se bina specify kiye extra limit ya functionality claim na karein.
 
-- StarkBet loader ka circle aur beech ka logo pichhle size se 25% chhota rakhein; banner file milne par theme ke hisaab se edit karke lagana hai.
+- StarkBet loader ka circle aur beech ka logo pichhle size se 25% chhota rakhein; banner ko theme ke hisaab se edit karke laga diya hai.
