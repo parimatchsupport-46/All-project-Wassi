@@ -1,3 +1,5 @@
+> **DRAFT:** Latest Live Chat form alag chat website par redirect karta hai aur updated VPS handoff maangta hai. Staging/security tests aur coordinated deployment se pehle use na karein.
+
 > **Latest:** HeavenCloud VPS + private disk setup chosen. Railway/R2 instructions below are historical; live migration/deployment and full testing remain pending. See backend/README.md.
 
 # Parimatch Project

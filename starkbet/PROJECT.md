@@ -1,3 +1,5 @@
+> **DRAFT:** Latest Live Chat form alag chat website par redirect karta hai aur updated VPS handoff maangta hai. Staging/security tests aur coordinated deployment se pehle use na karein.
+
 # StarkBet Project
 
 Parimatch layout se banaya gaya alag project. Logo, favicon aur banner user ne diye hain; banner purple-orange theme mein edit kiya gaya hai. Reference `https://stark-bet.bet/` ke purple header, orange actions aur light surfaces se theme match kiya hai.

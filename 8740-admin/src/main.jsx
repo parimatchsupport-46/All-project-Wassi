@@ -12,7 +12,6 @@ import Complaints from './pages/Complaints';
 import Complaint from './pages/Complaint';
 import Projects from './pages/Projects';
 import Settings from './pages/Settings';
-import Chats from './pages/Chats';
 import '../css/app.css';
 import './react.css';
 
@@ -54,7 +53,7 @@ function App(){
   return ()=>unsubs.forEach(stop=>stop());
  },[authState.user,notify]);
  const val={user:authState.user,items,loadState,sourceStates,notify};
- return <Context.Provider value={val}><div className="app">{authState.loading?<div className="message">Checking access…</div>:authState.user?<><header className="topbar"><Link className="brand" to="/"><span className="brand-mark"><Icon name="rocket"/></span><span className="brand-text"><strong>ROCKET UP</strong><small>WORKSPACE</small></span></Link><span className="avatar"><Icon name="user" size={21}/></span></header><main className="main"><Routes><Route path="/" element={<Dashboard/>}/><Route path="/complaints" element={<Complaints/>}/><Route path="/complaints/:id" element={<Complaint/>}/><Route path="/projects" element={<Projects/>}/><Route path="/settings" element={<Settings/>}/><Route path="/chats" element={<Chats/>}/><Route path="/chats/:chatId" element={<Chats/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes></main><nav className="nav" aria-label="Main navigation">{[['/','Home','home'],['/complaints','Complaints','complaints'],['/projects','Projects','projects'],['/chats','Chats','chat'],['/settings','Settings','settings']].map(([to,label,icon])=><NavLink key={to} to={to} end={to==='/'}><Icon name={icon}/><span>{label}</span></NavLink>)}</nav></>:<Login/>}</div>{toast&&<div key={toast.id} className={'app-toast visible '+(toast.kind==='success'?'is-success':'')} role="status">{toast.text}</div>}</Context.Provider>
+ return <Context.Provider value={val}><div className="app">{authState.loading?<div className="message">Checking access…</div>:authState.user?<><header className="topbar"><Link className="brand" to="/"><span className="brand-mark"><Icon name="rocket"/></span><span className="brand-text"><strong>ROCKET UP</strong><small>WORKSPACE</small></span></Link><span className="avatar"><Icon name="user" size={21}/></span></header><main className="main"><Routes><Route path="/" element={<Dashboard/>}/><Route path="/complaints" element={<Complaints/>}/><Route path="/complaints/:id" element={<Complaint/>}/><Route path="/projects" element={<Projects/>}/><Route path="/settings" element={<Settings/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes></main><nav className="nav" aria-label="Main navigation">{[['/','Home','home'],['/complaints','Complaints','complaints'],['/projects','Projects','projects'],['/settings','Settings','settings']].map(([to,label,icon])=><NavLink key={to} to={to} end={to==='/'}><Icon name={icon}/><span>{label}</span></NavLink>)}</nav></>:<Login/>}</div>{toast&&<div key={toast.id} className={'app-toast visible '+(toast.kind==='success'?'is-success':'')} role="status">{toast.text}</div>}</Context.Provider>
 }
 createRoot(document.getElementById('root')).render(<BrowserRouter><App/></BrowserRouter>);
 

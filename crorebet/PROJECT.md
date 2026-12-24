@@ -1,3 +1,5 @@
+> **DRAFT:** Latest Live Chat form alag chat website par redirect karta hai aur updated VPS handoff maangta hai. Staging/security tests aur coordinated deployment se pehle use na karein.
+
 # Crorebet — React + Vite
 
 Crorebet ke 6 pages React se render hote hain aur Vite multi-page build use karte hain. UI ko purane version jaisa rakhne ke liye original HTML markup ko React elements mein parse kiya gaya hai. Menu, FAQ, complaint validation, feedback aur submit ke existing DOM-based handlers aur data layer preserve kiye gaye hain; ye abhi poori tarah React state/components mein rewrite nahi hue.

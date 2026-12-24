@@ -1,3 +1,5 @@
+> **DRAFT:** Naya external chat handoff abhi deployed/tested nahi hai. Firebase security rules aur Telegram delivery real environment mein verify hone se pehle live use na karein.
+
 # Shared backend — HeavenCloud VPS
 
 Node.js 22/24 LTS, PostgreSQL aur VPS ki private disk chahiye. `.env.example` me variables hain; real `.env` kabhi share/commit na karein. `UPLOAD_DIR` absolute private path ho, web root se bahar. Backend default 127.0.0.1:3000 par sunta hai; HTTPS reverse proxy aur domain configuration zaroori hai. API aur website origins configure karne honge.
@@ -14,3 +16,6 @@ Images private hain aur admin authentication ke baad preview/download hoti hain.
 ## Telegram and unread migration
 Updated deployment mein `src/telegram.js`, `src/chat.js` aur `src/server.js` teenon upload karein, existing env aur data preserve karein, phir service restart karein. Startup chat table mein `unread` column add karta hai; existing chat rows ko unread nahi batata. Database role ko ALTER permission chahiye.
 Admin Settings se complaint aur chat notifications ke bot token/chat ID alag save aur test hote hain. Tokens private PostgreSQL `app_settings` mein plain text stored hain; DB/VPS access aur backups secure rakhein. Notifications best-effort hain, retry queue nahi; real Telegram connectivity/configuration verify karein. Message text, images aur visitor details notification mein send nahi hote.
+
+## Draft external chat handoff
+`src/handoff.js` aur updated `src/server.js` required; PostgreSQL startup par `chat_handoffs` table/index create karta hai. Temporary profile 10 minutes ke liye hoti hai; token one-time hai aur expired entries periodically clean hoti hain. CORS `ALLOWED_ORIGINS` mein website aur `https://chat-with-help-center.vercel.app` origin chahiye. Pehle staging, authorization/rules tests aur backup; phir coordinated backend, external chat page/manager, rules aur website deploy. Abhi live test ya automatic VPS update complete nahi.

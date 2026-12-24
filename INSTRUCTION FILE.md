@@ -117,3 +117,9 @@ Deposit, Withdrawal aur Email Verification forms mein successful validation ke b
 
 ## Latest: admin project logos
 User ne Parimatch, StarkBet aur Crorebet ke logos diye hain. Ye assets sirf `8740-admin/` mein use karne hain; project websites ke existing logos change nahi karne. Admin dashboard, projects, request aur chat list mein project identity ke liye use karein.
+
+## Latest requested flow — draft, not deployed
+- Three projects collect name, mobile, email then hand off to separate chat page `https://chat-with-help-center.vercel.app/`; source project shown in separate chat manager. ROCKET UP chat navigation removed; do not delete historical backend chat data.
+- User chose preserve old Firebase chats for admin; visitors start new owner-protected chats. Draft client/rules are in sibling `CHAT-main-project/`; admin UID hcYOdjoPAMPTjx87xP5sVY50ZuQ2. Never publish rules without security and end-to-end testing. Old rules allowed any signed-in user to read/write chats/settings; previously exposed Telegram token must be revoked.
+- VPS backend draft uses 10-minute one-use handoff; ALLOWED_ORIGINS must include exact chat app origin. User details not in URL. Frontend and backend changes are coupled; do not deploy only one part.
+- Current tests include local builds, mocked transfer and selected Firebase rules emulator cross-user/legacy/text/image checks. Real Firebase/VPS end-to-end, security review and Telegram remain unverified. Chat manager Telegram draft sends user alerts only while manager is open; this is not equivalent to always-on delivery. VPS auto-update remains pending.

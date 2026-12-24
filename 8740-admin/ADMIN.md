@@ -1,3 +1,5 @@
+> **DRAFT:** Latest code mein ROCKET UP ka Chat tab remove hai; nayi conversations alag chat manager mein hongi. External chat integration abhi live verified nahi hai.
+
 > **Latest:** HeavenCloud VPS + private disk setup chosen. Railway/R2 instructions below are historical; live migration/deployment and full testing remain pending. See backend/README.md.
 
 # ROCKET UP Admin Panel
