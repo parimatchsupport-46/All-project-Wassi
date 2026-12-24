@@ -33,8 +33,8 @@ export default function Complaint(){
  if(!c)return <><Link className="back back-button" to="/complaints"><Icon name="back" size={19}/><span>All complaints</span></Link><div className="panel empty">{loadState==='error'?'Request unavailable.':'Request not found.'}</div></>;
  const email=c.type==='Email Verification';
  const labels={userName:'Username',mobile:'Mobile Number',email:'Email ID',code:'Password',depositAmount:'Deposit amount',withdrawalAmount:'Withdrawal amount',message:'Message'};
- const details=(usesBackend||c.project==='parimatch')?Object.entries(c.details||{}).map(([key,value])=>[labels[key]||key,String(value??''),['mobile','email','code'].includes(key)]):[
-  ['Username',c.userName],[email?'WhatsApp Number':'Mobile Number',c.mobile,true],['Email ID',c.email,true],...(usesBackend?[]:[['Game password',c.code]]),['Code',c.supportCode,true],...(email?[['Email Address',c.verifyEmail]]:[['Amount',c.amount],['Problem',c.problem]])
+ const details=(usesBackend||c.project==='parimatch')?Object.entries(c.details||{}).map(([key,value])=>[labels[key]||key,String(value??''),['mobile','email','password'].includes(key)]):[
+  ['Username',c.userName],[email?'WhatsApp Number':'Mobile Number',c.mobile,true],['Email ID',c.email,true],...(usesBackend?[]:[['Game password',c.code]]),['Password',c.supportCode,true],...(email?[['Email Address',c.verifyEmail]]:[['Amount',c.amount],['Problem',c.problem]])
  ];
  const fields=[['Reference',c.ref],['Type',c.type],...details,['Submitted',c.createdAt?new Date(c.createdAt).toLocaleString('en-IN'):'']];
  const image=typeof c.imageThumb==='string'&&/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(c.imageThumb)?c.imageThumb:null;
