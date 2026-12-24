@@ -37,12 +37,12 @@ Ye file project ki important details, user ki requirements aur kaam karne ke rul
 1. Admin React + Vite mein hai; alag pages ki alag files hon. Mobile screen ke liye app jaisa, clean, clear aur light-mode-only iOS-inspired design rakhein.
 2. Colours clear aur vibrant hon; UI feeka na lage. Cards mein jahan suitable ho rounded aur jahan suitable ho thoda sharp shape rakhein. Buttons thode rounded, lekin sharp style ke hon.
 3. Icons consistent aur native-size hon. Zaroorat par Coolicons use karein: https://github.com/krystonschwarze/coolicons.git. Admin logo user ka diya hua rocket icon green colour mein ho.
-4. Home par project cards full-width aur ek ke neeche ek hon; project name, requests ka bada count aur new requests saaf dikhein. Project ke actual UI ke hisaab se colour rakhein. Real logos user baad mein dega.
+4. Home par project cards full-width aur ek ke neeche ek hon; project name, requests ka bada count aur new requests saaf dikhein. Project ke actual UI ke hisaab se colour rakhein. User ne real project logos diye hain; unhein sirf admin mein use karein.
 5. Project status ke liye green = active, red = inactive aur orange = problem hai. Live monitoring abhi implement nahi hui, isliye real status unknown hi dikhayen.
 6. Recent complaints ke saath project name dikhana hai. Har project ke form mein submit hui relevant details aur attachments uski admin Information screen mein dikhni chahiye. Future project ke fields ko alag se map aur test karein.
 7. Mobile number, email aur alag Code field ke saath Copy action aur copied hone ka feedback ho. Password ko Code ke naam se treat na karein.
 8. Errors action ke time side se slide hone wale popup mein dikhein. Extra aur duplicate text na ho; scrolling jitni ho sake kam ho.
-9. Telegram future mein use karna hai, abhi implement nahi hai. Backup/export/delete features ke details user baad mein batayega; abhi unhein na banayen.
+9. Telegram complaints aur chats ke liye separate backend notification settings. Backup/export/delete features ke details user baad mein batayega; abhi unhein na banayen.
 
 ## 5. Crorebet requirements
 1. Home options: Deposit Problem, Withdrawal Problem, Email Verification aur Live Chat.
@@ -65,7 +65,7 @@ Ye file project ki important details, user ki requirements aur kaam karne ke rul
 ## 8. HeavenCloud VPS aur complaint images — latest
 1. User ne HeavenCloud India Budget 4GB monthly VPS buy kiya; Ubuntu 24.04 LTS installed, PostgreSQL 16 cluster online. api.wassi-server.online DNS VPS par resolve ho raha hai. Login credentials/OTP/SSH keys kabhi chat ya Git me store na karein.
 2. Railway/R2 plan superseded: VPS private filesystem par images aur PostgreSQL me complaint details. Admin me image preview/download aur sab submitted fields chahiye. PDF/other files user ke current use case me nahi chahiye.
-3. Backup/export/delete aur Telegram user ke future directions tak deferred hain. Backup ke bina data loss ka risk batayein. Code local update hua; production deploy aur real end-to-end test pending hai.
+3. Backup/export/delete user ke future directions tak deferred hain. Backup ke bina data loss ka risk batayein. Code local update hua; production deploy aur real end-to-end test pending hai.
 4. Crorebet original image bheje; 5 MB per image server limit, Parimatch existing 4 MB limit. Project isolation aur private admin access banaye rakhein.
 5. VPS par Node 24, private system user wassi, PostgreSQL database/role wassi aur HTTPS backend pehle setup hua; latest code deploy aur end-to-end test pending hai. Public upload dependency file-type ko 22.4.0+ me upgrade karein; Node >=22 required.
 
@@ -108,3 +108,12 @@ Deposit, Withdrawal aur Email Verification forms mein successful validation ke b
 - Naya chat shared backend/PostgreSQL/private image disk maangta hai, Firebase-only mode mein nahi chalega. Purane browser-local demo messages migrate nahi hote.
 - Backend admin login logout tak persistent; shared device/XSS risk aur old 8-hour sessions ke expiry ka dhyan rakhein. Chat message area scrollable rahe; outer page scroll aur viewport zoom disable request browser accessibility ke subject hai.
 - Latest deploy aur real PostgreSQL/VPS test pending; mock test ko live test na batayein. Purane separately downloaded ZIP ki manual edits workspace mein missing ho sakti hain: overwrite se pehle compare karein.
+
+## Latest: admin image, chat data aur Telegram
+- Backend images authenticated loading ke baad current admin browser tab memory mein reuse hongi; logout/reload par clear, first load speed network par depend karti hai. Images private rakhein. Download button image ke saath rakhein.
+- Chat Manager mein Chat user aur Chat-user data views: name, mobile, email, project. New chat/user message par green unread dot, chat open karne par mark read; agla user message phir green. Existing old threads migration par unread nahi honge.
+- Crorebet legacy live chat link ka settings form hata diya gaya hai. Telegram complaints aur chats ke liye alag bot token/chat ID server par save hon, UI se test available. Bot token private backend database mein plaintext rahta hai; restricted access aur secure backups zaroori. Telegram alerts best-effort hain, delivery queue/retry guarantee nahi.
+- Real VPS aur real Telegram test pending; credentials kabhi chat, Git ya ZIP mein nahi.
+
+## Latest: admin project logos
+User ne Parimatch, StarkBet aur Crorebet ke logos diye hain. Ye assets sirf `8740-admin/` mein use karne hain; project websites ke existing logos change nahi karne. Admin dashboard, projects, request aur chat list mein project identity ke liye use karein.

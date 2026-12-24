@@ -1,0 +1,10 @@
+// Credentials are stored in the private backend database, never sent back to the browser.
+export function installTelegram({app,pool,admin,wrap}) {
+ const types=['complaints','chats'];
+ async function config(type){const r=await pool.query('SELECT value FROM app_settings WHERE key=$1',['telegram_'+type]);try{return JSON.parse(r.rows[0]?.value||'{}')}catch{return {}}}
+ async function send(type,text){const c=await config(type);if(!c.token||!c.chatId)return false;try{const response=await fetch('https://api.telegram.org/bot'+c.token+'/sendMessage',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:c.chatId,text,disable_web_page_preview:true}),signal:AbortSignal.timeout(8000)});return response.ok&&(await response.json()).ok===true}catch{return false}}
+ app.get('/api/admin/telegram',admin,wrap(async(_req,res)=>{const result={};for(const t of types){const c=await config(t);result[t]={configured:!!(c.token&&c.chatId),chatId:c.chatId||''}}res.set('Cache-Control','no-store').json(result)}));
+ app.post('/api/admin/telegram/:type',admin,wrap(async(req,res)=>{const t=req.params.type;if(!types.includes(t))return res.status(400).json({error:'Invalid channel.'});const chatId=String(req.body?.chatId||'').trim(),token=String(req.body?.token||'').trim(),current=await config(t),next=token||current.token;if(!/^-?\d{1,24}$/.test(chatId)||!/^\d{5,15}:[A-Za-z0-9_-]{20,100}$/.test(next||''))return res.status(400).json({error:'Enter a valid bot token and numeric chat ID.'});await pool.query('INSERT INTO app_settings(key,value) VALUES($1,$2) ON CONFLICT(key) DO UPDATE SET value=EXCLUDED.value',['telegram_'+t,JSON.stringify({token:next,chatId})]);res.json({ok:true})}));
+ app.post('/api/admin/telegram/:type/test',admin,wrap(async(req,res)=>{if(!types.includes(req.params.type))return res.status(400).json({error:'Invalid channel.'});if(!await send(req.params.type,'ROCKET UP: '+req.params.type+' notification test.'))return res.status(502).json({error:'Telegram test failed. Check token, chat ID and bot permissions.'});res.json({ok:true})}));
+ return {send};
+}
