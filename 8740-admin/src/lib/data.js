@@ -1,0 +1,8 @@
+export const projects = [
+  {id:'parimatch',name:'Parimatch',initial:'P'},
+  {id:'crorebet',name:'Crorebet',initial:'C'},
+  {id:'starkbet',name:'StarkBet',initial:'S'}
+];
+export const displayStatus = s => ({new:'New','in-progress':'In progress',resolved:'Resolved'}[s] || 'New');
+export const statusClass = s => ['new','in-progress','resolved'].includes(s)?s:'new';
+export const projectName = id => projects.find(p=>p.id===id)?.name || 'Unknown project';
