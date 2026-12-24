@@ -26,7 +26,7 @@ Ye file project ki important details, user ki requirements aur kaam karne ke rul
 6. Root mein `ALL_PROJECTS_LATEST.zip` rakhein. Har code ya documentation change ke baad ise latest files se dobara banayein; dependencies, build output, Git history aur ZIP khud include na karein.
 
 ## 3. Shared backend aur security
-1. Railway backend aur Cloudflare R2 use karna hai; setup `RAILWAY_SETUP.md` mein hai. API URL set aur deploy hone tak existing Firebase path rahega; purana data automatically migrate nahi hota.
+1. Latest: HeavenCloud VPS shared backend, PostgreSQL aur private disk use honge; Railway/R2 plan historical hai. API URL set aur deploy hone tak Firebase fallback possible hai; purana data automatically migrate nahi hota.
 2. Railway mode mein alag backend admin login hoga. Firebase fallback mein authorized UID `rAgVao9W4sPqQ7XwnaThRRsCv422` hai. Dono logins alag hain.
 3. Admin access backend par enforce karna hai; Firebase fallback ke rules bhi restricted hon. Passwords, bot tokens aur private keys code ya MD files mein na rakhein.
 4. Firestore/Storage rules publish karne, live data, Vercel deployment ya login test hone ka claim tabhi karein jab sach mein verify ho.
@@ -48,8 +48,8 @@ Ye file project ki important details, user ki requirements aur kaam karne ke rul
 1. Home options: Deposit Problem, Withdrawal Problem, Email Verification aur Live Chat.
 2. Home header aur option cards white hon; Get Help buttons pehle wale yellow colour mein hon. Logo menu button ke right side ho.
 3. Complaint pages ke headers white hon. Home ke footer sections complaint pages par na dikhein.
-4. Live Chat redirect URL shared admin ki Settings se set hoga; configured backend mode mein website backend se padhegi.
-5. Crorebet ki existing Firebase complaints `complaints` collection mein hain. Website image ki thumbnail bhejti hai, original upload nahi.
+4. Live Chat ab built-in chat page hai; shared backend required hai. Purana Settings URL legacy hai.
+5. Crorebet ki existing Firebase complaints `complaints` collection mein hain. Current backend upload original image bhejta hai; purane Firebase data mein thumbnails ho sakti hain.
 
 ## 6. Parimatch requirements
 1. Parimatch ka code `parimatch/` mein rakhein. `Site/` support website, `Blog/` landing website aur root `src/` combined website hai.
@@ -67,7 +67,7 @@ Ye file project ki important details, user ki requirements aur kaam karne ke rul
 2. Railway/R2 plan superseded: VPS private filesystem par images aur PostgreSQL me complaint details. Admin me image preview/download aur sab submitted fields chahiye. PDF/other files user ke current use case me nahi chahiye.
 3. Backup/export/delete aur Telegram user ke future directions tak deferred hain. Backup ke bina data loss ka risk batayein. Code local update hua; production deploy aur real end-to-end test pending hai.
 4. Crorebet original image bheje; 5 MB per image server limit, Parimatch existing 4 MB limit. Project isolation aur private admin access banaye rakhein.
-5. VPS par Node 24, private system user wassi aur PostgreSQL database/role wassi set up hue; real app/HTTPS deploy abhi baaki hai. Public upload dependency file-type ko 22.4.0+ me upgrade karein; Node >=22 required.
+5. VPS par Node 24, private system user wassi, PostgreSQL database/role wassi aur HTTPS backend pehle setup hua; latest code deploy aur end-to-end test pending hai. Public upload dependency file-type ko 22.4.0+ me upgrade karein; Node >=22 required.
 
 ## 9. Har file change ki reporting
 Jab bhi workspace mein koi file create, update, move ya delete ho, response ke end par saari affected files ke exact paths aur action saaf list karein. Kisi connected service ya user se karwaye jaane wale changes ko workspace changes se alag batayein. Updated ZIP ko list me shamil karein.
@@ -82,7 +82,7 @@ Deposit, Withdrawal aur Email Verification forms mein successful validation ke b
 ## StarkBet — latest requirements
 - `starkbet/` Parimatch se separate project hai. User logo, favicon aur banner supplied aur add hain; banner project ki purple-orange theme ke hisaab se edit kiya gaya hai. Header mein logo ke saath sirf Support text; menu header mein sirf logo, extra brand text nahi. Logo comfortable size mein ho.
 - `https://stark-bet.bet/` ka visual reference: purple header/theme, orange actions aur white/light surfaces. User ne ye colours match karne ko kaha hai; supplied logo use karein. Banner user se mila aur theme ke hisaab se edit karke add kiya gaya hai.
-- Project data separate rahe. Complaint backend explicit configuration aur updated VPS/admin deployment ke baad hi work karega; real end-to-end testing abhi pending hai. Chat local demo hai, real support nahi.
+- Project data separate rahe. Complaint backend explicit configuration aur updated VPS/admin deployment ke baad hi work karega; real end-to-end testing abhi pending hai. Naya chat shared backend se connected hai; real VPS deployment aur testing pending hai.
 
 - StarkBet loading screen: user ke sample ke mutabik white background, halka grey circle, 1-second purple rotating arc aur center StarkBet logo ho; purana polygon/swap animation remove hai. Reduced motion prefer karne par animation disabled ho.
 
@@ -102,3 +102,9 @@ Deposit, Withdrawal aur Email Verification forms mein successful validation ke b
 ## Crorebet React + Vite — latest
 - Crorebet ko React + Vite multi-page build mein convert karein, lekin UI aur current behaviour bilkul preserve rahe. React parsed templates `crorebet/src/templates/` mein hain; current DOM-based interaction handlers `src/behaviors/` mein preserved hain. Ye fully declarative React rewrite nahi hai.
 - Active CSS aur data/backend config `crorebet/public/static/` mein hain; original root folders aur `legacy-source/` reference ke liye preserve hain. Backend URL ka active file `crorebet/public/static/js/backend-config.js` hai. Live deployment aur real backend testing verify kiye bina complete na kahen.
+
+## Latest: shared chat aur dashboard
+- Admin home sab requests newest-first dikhaye; new requests top par aayen. Code copy feedback, Chat Manager, teen projects se project-name ke saath text/image chat. Chat se pehle naam, mobile aur email; OTP/password na maangein.
+- Naya chat shared backend/PostgreSQL/private image disk maangta hai, Firebase-only mode mein nahi chalega. Purane browser-local demo messages migrate nahi hote.
+- Backend admin login logout tak persistent; shared device/XSS risk aur old 8-hour sessions ke expiry ka dhyan rakhein. Chat message area scrollable rahe; outer page scroll aur viewport zoom disable request browser accessibility ke subject hai.
+- Latest deploy aur real PostgreSQL/VPS test pending; mock test ko live test na batayein. Purane separately downloaded ZIP ki manual edits workspace mein missing ho sakti hain: overwrite se pehle compare karein.

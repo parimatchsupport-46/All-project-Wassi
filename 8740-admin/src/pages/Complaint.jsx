@@ -18,7 +18,7 @@ export default function Complaint(){
  const {id}=useParams(),{items,loadState,notify}=useApp(),c=items.find(x=>x.id===id);
  const [status,setStatus]=useState('new'),[busy,setBusy]=useState(false);
  useEffect(()=>{if(c)setStatus(c.status||'new')},[c?.id,c?.status]);
- async function copy(label,value){try{await navigator.clipboard.writeText(String(value));notify(label+' copied.','success')}catch{notify('Could not copy. Please select and copy manually.')}}
+ async function copy(label,value){try{let copied=false;if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(String(value));copied=true}catch{}}if(!copied){const field=document.createElement('textarea');field.value=String(value);field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();try{copied=document.execCommand('copy')}finally{field.remove()}if(!copied)throw Error('Copy unavailable')}notify(label+' copied.','success')}catch{notify('Could not copy. Please select and copy manually.')}}
  async function save(e){e.preventDefault();setBusy(true);try{if(usesBackend){await api('/api/admin/complaints/'+encodeURIComponent(c.id),{method:'PATCH',body:JSON.stringify({status})});c.status=status}else{await updateDoc(doc(db,c.collectionName,c.docId),{status})}notify('Status updated.','success')}catch{notify('Could not update status. Check your permissions.')}finally{setBusy(false)}}
  async function download(file){
   try{
@@ -32,9 +32,9 @@ export default function Complaint(){
  if(loadState==='loading')return <div className="empty">Loading…</div>;
  if(!c)return <><Link className="back back-button" to="/complaints"><Icon name="back" size={19}/><span>All complaints</span></Link><div className="panel empty">{loadState==='error'?'Request unavailable.':'Request not found.'}</div></>;
  const email=c.type==='Email Verification';
- const labels={userName:'Username',mobile:'Mobile Number',email:'Email ID',code:'Password',depositAmount:'Deposit amount',withdrawalAmount:'Withdrawal amount',message:'Message'};
- const details=(usesBackend||c.project==='parimatch')?Object.entries(c.details||{}).map(([key,value])=>[labels[key]||key,String(value??''),['mobile','email','password'].includes(key)]):[
-  ['Username',c.userName],[email?'WhatsApp Number':'Mobile Number',c.mobile,true],['Email ID',c.email,true],...(usesBackend?[]:[['Game password',c.code]]),['Password',c.supportCode,true],...(email?[['Email Address',c.verifyEmail]]:[['Amount',c.amount],['Problem',c.problem]])
+ const labels={userName:'Username',mobile:'Mobile Number',email:'Email ID',code:'Code',depositAmount:'Deposit amount',withdrawalAmount:'Withdrawal amount',message:'Message'};
+ const details=(usesBackend||c.project==='parimatch')?Object.entries(c.details||{}).map(([key,value])=>[labels[key]||key,String(value??''),['mobile','email','code'].includes(key)]):[
+  ['Username',c.userName],[email?'WhatsApp Number':'Mobile Number',c.mobile,true],['Email ID',c.email,true],...(usesBackend?[]:[['Game password',c.code]]),['Code',c.supportCode,true],...(email?[['Email Address',c.verifyEmail]]:[['Amount',c.amount],['Problem',c.problem]])
  ];
  const fields=[['Reference',c.ref],['Type',c.type],...details,['Submitted',c.createdAt?new Date(c.createdAt).toLocaleString('en-IN'):'']];
  const image=typeof c.imageThumb==='string'&&/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(c.imageThumb)?c.imageThumb:null;

@@ -23,3 +23,6 @@ Crorebet ke 6 pages React se render hote hain aur Vite multi-page build use kart
 3. Shared ROCKET UP admin aur backend alag hain. Local mock tests real VPS deployment ya real complaint storage ka proof nahi hain. Real submission, original image, private admin preview/download aur Live Chat ko deployment ke baad test karein.
 4. Forms ki feedback: minimum 2-second loading, server confirm hone par hi success, aur error par form data preserve hota hai.
 5. Code field account password nahi hai. Purane records ke legacy passwords ko Code na samjhein.
+
+## Built-in chat (latest)
+`public/static/js/backend-config.js` mein `window.RAILWAY_API_BASE_URL` ko apne VPS ka HTTPS origin rakhein (naam historical hai), aur updated project deploy karein. Example: `window.RAILWAY_API_BASE_URL = 'https://api.example.com';` Apna actual URL use karein. CORS mein website origin add karein. `chat.html` par naam, mobile, email ke baad text/image chat hai; Firebase-only mode mein chat nahi chalega. Old local demo chats migrate nahi hote. Real live test pending hai.

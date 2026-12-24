@@ -1,4 +1,5 @@
 import React from 'react'
+import ChatPage from './ChatPage'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import parse from 'html-react-parser'
@@ -27,5 +28,9 @@ const file = window.location.pathname.split('/').pop() || 'index.html'
 const [markup, init] = pages[file] || pages['index.html']
 // The original HTML is parsed into React elements; existing form handlers and
 // the validated data layer are retained to preserve the site's current behavior.
-flushSync(() => createRoot(document.getElementById('root')).render(<>{parse(markup)}</>))
-init()
+if (file === 'chat.html') {
+  flushSync(() => createRoot(document.getElementById('root')).render(<ChatPage />))
+} else {
+  flushSync(() => createRoot(document.getElementById('root')).render(<>{parse(markup)}</>))
+  init()
+}

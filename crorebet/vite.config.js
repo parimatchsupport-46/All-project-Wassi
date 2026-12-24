@@ -8,6 +8,7 @@ export default defineConfig({
   preview: { allowedHosts: true },
   build: { rollupOptions: { input: {
     index: resolve(__dirname, 'index.html'),
+    chat: resolve(__dirname, 'chat.html'),
     deposit: resolve(__dirname, 'deposit-complaint.html'),
     withdrawal: resolve(__dirname, 'withdrawal-complaint.html'),
     email: resolve(__dirname, 'email-complaint.html'),

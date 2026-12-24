@@ -11,3 +11,6 @@ Parimatch layout se banaya gaya alag project. Logo, favicon aur banner user ne d
 5. Loading screen white background, grey circle, purple rotating arc aur white background par readable StarkBet logo use karti hai.
 
 6. Home options: Deposit, Withdrawal, Identity Verification aur Live Chat. Icons Coolicons inline SVG hain (MIT license `COOLICONS-LICENSE.txt`). Identity form mein Code aur Aadhaar front/back images hain; backend configuration aur live test pending hain.
+
+## Built-in chat (latest)
+Deploy ki ja rahi website (`Site/` ya root combined app) ke Vercel environment mein `VITE_API_BASE_URL` apne shared VPS ka HTTPS API origin rakhein aur redeploy karein. Exact website origin backend `ALLOWED_ORIGINS` mein ho. Live Chat par pehle naam, mobile aur email, phir text/image conversation milegi. Naya chat Firebase-only mode mein nahi chalega; purane browser-local demo messages migrate nahi hote. Updated backend aur admin bhi deploy karein; real live testing pending hai.

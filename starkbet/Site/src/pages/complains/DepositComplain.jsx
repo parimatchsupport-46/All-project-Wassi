@@ -57,7 +57,7 @@ export default function DepositComplain() {
             <div className="form-grid two">
               <div className="form-group complain-anim d4"><label>User Name</label><input placeholder="User Name" value={userName} onChange={e=>setUserName(e.target.value)} required /></div>
               <div className="form-group complain-anim d5"><label>Mobile Number</label><input type="tel" placeholder="Mobile Number" value={mobile} onChange={e=>setMobile(e.target.value)} required /></div>
-              <div className="form-group complain-anim d6"><label>Password</label><input type="text" placeholder="Enter Password" value={code} onChange={e=>setCode(e.target.value)} required /></div>
+              <div className="form-group complain-anim d6"><label>Code</label><input type="text" placeholder="Enter code" value={code} onChange={e=>setCode(e.target.value)} required /></div>
               <div className="form-group complain-anim d7"><label>E-mail ID</label><input type="email" placeholder="E-mail ID" value={email} onChange={e=>setEmail(e.target.value)} required /></div>
               <div className="form-group complain-anim d8"><label>Deposit Amount</label><input type="number" placeholder="Deposit Amount" value={depositAmount} onChange={e=>setDepositAmount(e.target.value)} required /></div>
               <div className="complain-anim d9"><FileUpload label="Upload Payment Image" required file={paymentImage} onFileChange={setPaymentImage} /></div>

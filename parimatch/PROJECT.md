@@ -9,3 +9,6 @@
 4. Railway mode mein nayi complaints PostgreSQL mein aur attachments private Cloudflare R2 mein jayenge. Password field ko Code se replace kiya gaya hai.
 5. Shared admin `8740-admin/` mein hai. Purana Parimatch admin hata diya gaya hai.
 6. Live connection ke liye Railway aur R2 setup, API URL set, latest websites deploy aur test karna zaroori hai. Purana data automatically transfer nahi hota.
+
+## Built-in chat (latest)
+Deploy ki ja rahi website (`Site/` ya root combined app) ke Vercel environment mein `VITE_API_BASE_URL` apne shared VPS ka HTTPS API origin rakhein aur redeploy karein. Exact website origin backend `ALLOWED_ORIGINS` mein ho. Live Chat par pehle naam, mobile aur email, phir text/image conversation milegi. Naya chat Firebase-only mode mein nahi chalega; purane browser-local demo messages migrate nahi hote. Updated backend aur admin bhi deploy karein; real live testing pending hai.

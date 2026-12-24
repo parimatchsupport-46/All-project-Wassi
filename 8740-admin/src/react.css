@@ -5,3 +5,8 @@
 .project-parimatch{border-left-color:#1c1d20}.project-parimatch .project-placeholder{background:#f5ff00;color:#111}.project-tag-parimatch{background:#202124;color:#f5ff00}
 
 .project-starkbet{border-left-color:#ff9f00}.project-starkbet .project-placeholder{background:#fff2dc;color:#9a5900}.project-tag-starkbet{background:#fff2dc;color:#9a5900}
+
+.nav a{width:20%}
+.admin-chat-shell{display:flex;flex-direction:column;height:calc(100dvh - 305px);min-height:140px;margin-top:14px;padding:0;overflow:hidden}.admin-chat-messages{flex:1;min-height:0;overflow-y:auto;padding:12px;background:#f5f7fb;display:flex;flex-direction:column;gap:9px}.admin-chat-bubble{max-width:85%;display:flex;flex-direction:column;gap:5px;padding:9px 11px;border-radius:13px;background:#fff;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13px}.admin-chat-bubble.own{align-self:flex-end;background:#2d62e6;color:#fff}.admin-chat-bubble.visitor{align-self:flex-start}.admin-chat-bubble small{align-self:flex-end;font-size:10px;opacity:.7}.admin-chat-image{max-width:100%;max-height:200px;border-radius:8px}.admin-chat-compose{padding:9px;background:white}.admin-chat-compose>div:last-child{display:flex;align-items:center;gap:7px}.admin-chat-compose .field{min-width:0;font-size:16px}.admin-chat-compose .btn{flex:none}.admin-chat-add{font-size:23px;color:#2859cb;cursor:pointer}.admin-chat-add input{display:none}.admin-chat-file{font-size:12px}.admin-chat-file button{border:0;background:transparent}.admin-chat-error{padding:5px 10px;color:#b42318;font-size:12px;margin:0}
+
+body.admin-chat-open{overflow:hidden}
