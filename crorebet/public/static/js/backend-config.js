@@ -1,2 +1,2 @@
-/* Set to the Railway backend HTTPS origin before deploying the backend version. */
-window.RAILWAY_API_BASE_URL = '';
+/* Public VPS HTTPS origin. Do not put passwords or tokens in this file. */
+window.RAILWAY_API_BASE_URL = 'https://api.wassi-server.online';
