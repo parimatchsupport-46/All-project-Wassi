@@ -1,11 +1,12 @@
-# DRAFT — Live par deploy na karein
+# External chat — local code ready, live testing pending
 
-Naya flow: project form → VPS one-use handoff → alag chat website → alag Chat Manager, project naam ke saath. Purani Firebase chats admin ke liye preserve; naye visitor naye owner-protected chats.
+Teen project forms → 10-minute one-use VPS handoff → separate chat page and Chat Manager. Purane Firebase chats admin-only preserve; visitors naya chat start karte hain.
 
-- Ye source abhi development mein hai; Local Firebase rules emulator mein cross-user denial, legacy admin access aur text/image adapter tests pass hue; real end-to-end, security review aur live Telegram test pending hain.
-- External chat source alag `CHAT-main-project/` workspace aur ZIP mein hai. Dono codebases aur rules coordinated change maangte hain.
-- CORS mein exact external chat origin add karna hoga. Existing environment/DB/uploads preserve karein; VPS auto-deploy abhi set nahi.
-- Chat manager ki Telegram message notification filhaal sirf manager khula aur connected hone par kaam karne ke liye badli gayi hai; always-on notification abhi complete nahi.
-- Project naam client se aata hai: admin display ke liye hai, independently verified proof nahi.
-- Public URL mein name/mobile/email nahi; sirf short-lived one-use token. Draft logs/retention/security review pending.
-- Pichhle open Firestore rules aur Telegram token exposure ke risk ke kaaran token revoke karein; naye rule bina poori testing publish na karein.
+- Local builds, Firestore emulator isolation/legacy/text/image, mocked redirect aur Telegram queue/dedup tests pass. Real Firebase, VPS end-to-end aur real Telegram test abhi pending.
+- User ne purana exposed Telegram token revoke kar diya. Naya token aur chat ID ROCKET UP → Settings → Chat alerts mein manually save honge; complaints alag setting mein.
+- VPS accepted chat events ko manager band hone par bhi retry karega, lekin visitor ke device se pehle event VPS tak pahunchna zaroori hai; delivery guaranteed nahi. Alerts mein message/contact details nahi.
+- Chat label client-provided hai, identity ya verified source ka proof nahi. URL mein personal details nahi, sirf one-use token.
+- Separate chat source `CHAT-main-project/` aur `CHAT_PROJECT_DRAFT.zip` mein hai. Before live: current Firebase privacy risk, backup/maintenance plan, strict rules security review, backend update, exact chat CORS origin, and coordinated client deployments. VPS auto-deploy abhi pending.
+
+## Live check
+VPS handoff/CORS for chat target aur chat page/manager source markers live par check hue. StarkBet/Crorebet website origins VPS CORS mein missing hain; StarkBet production Vite API env missing aur Crorebet ki live static config blank thi. Crorebet local config fixed, deployment pending. User se final Firestore rules published confirmation, complete real-user flow aur Telegram test abhi pending.

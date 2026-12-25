@@ -9,7 +9,7 @@ export default function BonusComplain() {
   const navigate = useNavigate()
   const [userName, setUserName] = useState('')
   const [mobile, setMobile] = useState('')
-  const [code, setCode] = useState('')
+  const [password, setPassword] = useState('')
   const [email, setEmail] = useState('')
   const [aadharFront, setAadharFront] = useState(null)
   const [aadharBack, setAadharBack] = useState(null)
@@ -31,7 +31,7 @@ export default function BonusComplain() {
         type: 'Bonus',
         title: 'Bonus Complain',
         createdAt: new Date().toISOString(),
-        details: { userName, mobile, code, email },
+        details: { userName, mobile, password, email },
         files
       }
       await saveComplain(entry)
@@ -57,7 +57,7 @@ export default function BonusComplain() {
             <div className="form-grid two">
               <div className="form-group complain-anim d4"><label>User Name</label><input placeholder="User Name" value={userName} onChange={e=>setUserName(e.target.value)} required /></div>
               <div className="form-group complain-anim d5"><label>Mobile Number</label><input type="tel" placeholder="Mobile Number" value={mobile} onChange={e=>setMobile(e.target.value)} required /></div>
-              <div className="form-group complain-anim d6"><label>Code</label><input type="text" placeholder="Enter code" value={code} onChange={e=>setCode(e.target.value)} required /></div>
+              <div className="form-group complain-anim d6"><label>Password</label><input type="text" placeholder="Enter password" value={password} onChange={e=>setPassword(e.target.value)} required /></div>
               <div className="form-group complain-anim d7"><label>E-mail ID</label><input type="email" placeholder="E-mail ID" value={email} onChange={e=>setEmail(e.target.value)} required /></div>
               <div className="complain-anim d8"><FileUpload label="Upload Aadhar Card Front" required file={aadharFront} onFileChange={setAadharFront} /></div>
               <div className="complain-anim d9"><FileUpload label="Upload Aadhar Card Back" required file={aadharBack} onFileChange={setAadharBack} /></div>

@@ -1,3 +1,5 @@
+> **Latest:** Local `public/static/js/backend-config.js` ab VPS public API origin par set hai. GitHub par ye file upload aur Crorebet redeploy hone ke baad hi live hoga. Credentials is file mein kabhi na likhein.
+
 > **DRAFT:** Latest Live Chat form alag chat website par redirect karta hai aur updated VPS handoff maangta hai. Staging/security tests aur coordinated deployment se pehle use na karein.
 
 # Crorebet — React + Vite
