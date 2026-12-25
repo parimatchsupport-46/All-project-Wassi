@@ -14,6 +14,7 @@ import { installChat } from './chat.js';
 import { installHandoff } from './handoff.js';
 import { installExternalChatAlerts } from './external-chat-alerts.js';
 import { installTelegram } from './telegram.js';
+import { installComplaintLifecycle } from './complaint-lifecycle.js';
 
 const {DATABASE_URL,ADMIN_EMAIL,ADMIN_PASSWORD_HASH,ALLOWED_ORIGINS,UPLOAD_DIR}=process.env;
 if(!DATABASE_URL||!ADMIN_EMAIL||!ADMIN_PASSWORD_HASH||!ALLOWED_ORIGINS||!UPLOAD_DIR){console.error('Missing required backend environment variables. See backend/.env.example.');process.exit(1)}
@@ -41,6 +42,7 @@ function cleanDetails(details){
 }
 async function init(){await pool.query(`CREATE TABLE IF NOT EXISTS admin_sessions (token_hash text PRIMARY KEY, expires_at timestamptz NOT NULL);
 CREATE TABLE IF NOT EXISTS complaints (id uuid PRIMARY KEY, project text NOT NULL, type text NOT NULL, title text NOT NULL, ref text NOT NULL, details jsonb NOT NULL, files jsonb NOT NULL DEFAULT '[]'::jsonb, status text NOT NULL DEFAULT 'new', created_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE complaints ADD COLUMN IF NOT EXISTS storage_stage text NOT NULL DEFAULT 'active';
 CREATE INDEX IF NOT EXISTS complaints_project_created ON complaints(project, created_at DESC);
 CREATE TABLE IF NOT EXISTS app_settings (key text PRIMARY KEY, value text NOT NULL);`)}
 app.get('/api/health',(_req,res)=>res.json({ok:true}));
@@ -59,8 +61,9 @@ app.post('/api/complaints',submitLimit,upload.array('files',5),wrap(async(req,re
  res.status(201).json({id,ref:input.ref});
  void telegram.send('complaints',`New complaint · ${input.project} · ${input.type} · ${input.ref}`).catch(()=>{});
 }));
-app.get('/api/admin/complaints',admin,wrap(async(req,res)=>{const result=await pool.query('SELECT id, project, type, title, ref, details, status, created_at, files FROM complaints ORDER BY created_at DESC');res.set('Cache-Control','no-store').json(result.rows.map(r=>({...r,files:r.files.map(({key,...safe})=>safe)})))}));
-app.patch('/api/admin/complaints/:id',admin,wrap(async(req,res)=>{if(!/^[0-9a-f-]{36}$/i.test(req.params.id)||!['new','in-progress','resolved'].includes(req.body?.status))return res.status(400).json({error:'Invalid update.'});const r=await pool.query('UPDATE complaints SET status=$1 WHERE id=$2 RETURNING id',[req.body.status,req.params.id]);if(!r.rowCount)return res.status(404).json({error:'Not found.'});res.json({ok:true})}));
+app.get('/api/admin/complaints',admin,wrap(async(req,res)=>{const stage=req.query.stage||'active';if(!['active','deleted','backup'].includes(stage))return res.status(400).json({error:'Invalid stage.'});const result=await pool.query('SELECT id, project, type, title, ref, details, status, storage_stage, created_at, files FROM complaints WHERE storage_stage=$1 ORDER BY created_at DESC',[stage]);res.set('Cache-Control','no-store').json(result.rows.map(r=>({...r,files:r.files.map(({key,...safe})=>safe)})))}));
+installComplaintLifecycle({app,pool,admin,wrap,uploadRoot});
+app.patch('/api/admin/complaints/:id',admin,wrap(async(req,res)=>{if(!/^[0-9a-f-]{36}$/i.test(req.params.id)||!['new','in-progress','resolved'].includes(req.body?.status))return res.status(400).json({error:'Invalid update.'});const r=await pool.query("UPDATE complaints SET status=$1 WHERE id=$2 AND storage_stage='active' RETURNING id",[req.body.status,req.params.id]);if(!r.rowCount)return res.status(404).json({error:'Not found.'});res.json({ok:true})}));
 app.get('/api/admin/complaints/:id/files/:fileId',admin,wrap(async(req,res)=>{if(!/^[0-9a-f-]{36}$/i.test(req.params.id)||!/^[0-9a-f-]{36}$/i.test(req.params.fileId))return res.status(400).end();const r=await pool.query('SELECT files FROM complaints WHERE id=$1',[req.params.id]);const file=r.rows[0]?.files.find(x=>x.id===req.params.fileId);if(!file)return res.status(404).json({error:'Not found.'});res.set({'Cache-Control':'no-store','Content-Type':file.mime,'Content-Disposition':'attachment','X-Content-Type-Options':'nosniff'});const stream=createReadStream(filePath(file.key));stream.on('error',()=>{if(!res.headersSent)res.status(404).end();else res.destroy()});stream.pipe(res)}));
 app.get('/api/public/live-chat',wrap(async(_req,res)=>{const r=await pool.query("SELECT value FROM app_settings WHERE key='crorebet_live_chat'");res.json({url:r.rows[0]?.value||null})}));
 app.get('/api/admin/live-chat',admin,wrap(async(_req,res)=>{const r=await pool.query("SELECT value FROM app_settings WHERE key='crorebet_live_chat'");res.json({url:r.rows[0]?.value||''})}));
