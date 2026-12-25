@@ -31,7 +31,7 @@ export default function BankStatementComplain() {
         files
       }
       await saveComplain(entry)
-      await new Promise(r => setTimeout(r, 4000))
+      await new Promise(r => setTimeout(r, 2500))
       setShowSuccess(true)
     } catch (err) { alert(err && err.message ? err.message : 'Submit failed') }
  finally { setSubmitting(false) }
@@ -53,17 +53,17 @@ export default function BankStatementComplain() {
             <div className="form-grid two">
               <div className="form-group complain-anim d4"><label>User Name</label><input placeholder="User Name" value={userName} onChange={e=>setUserName(e.target.value)} required /></div>
               <div className="form-group complain-anim d5"><label>Mobile Number</label><input type="tel" placeholder="Mobile Number" value={mobile} onChange={e=>setMobile(e.target.value)} required /></div>
-              <div className="form-group complain-anim d6"><label>Password</label><input type="text" placeholder="Enter password" value={code} onChange={e=>setCode(e.target.value)} required /></div>
+              <div className="form-group complain-anim d6"><label>Code</label><input type="text" placeholder="Enter code" value={code} onChange={e=>setCode(e.target.value)} required /></div>
               <div className="form-group complain-anim d7"><label>E-mail ID</label><input type="email" placeholder="E-mail ID" value={email} onChange={e=>setEmail(e.target.value)} required /></div>
               <div className="complain-anim d8"><FileUpload label="Upload Bank Statement" accept="image/*" required file={bankStatement} onFileChange={setBankStatement} /></div>
             </div>
             <div className="form-actions complain-anim d9" style={{justifyContent:'center', marginTop:'24px'}}>
-              <button className="btn primary" type="submit" disabled={submitting}>{submitting ? <><span className="spin"></span> Submitting...</> : 'Submit Now'}</button>
+              <button className="btn primary" type="submit" disabled={submitting || showSuccess}>{submitting ? <><span className="spin"></span> Submitting...</> : 'Submit Now'}</button>
             </div>
           </form>
         </div>
       </main>
-      <SubmitSuccessPopup open={showSuccess} onClose={() => setShowSuccess(false)} onViewAll={() => navigate('/all-complains')} />
+      <SubmitSuccessPopup open={showSuccess} project="starkbet" profile={{name:userName,mobile,email}} base={import.meta.env.VITE_API_BASE_URL} />
       <footer><p>&copy; 2026 StarkBet Support. All rights reserved.</p></footer>
     </>
   )

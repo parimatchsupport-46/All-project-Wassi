@@ -30,3 +30,6 @@ Crorebet ke 6 pages React se render hote hain aur Vite multi-page build use kart
 
 ## Built-in chat (latest)
 `public/static/js/backend-config.js` mein `window.RAILWAY_API_BASE_URL` ko apne VPS ka HTTPS origin rakhein (naam historical hai), aur updated project deploy karein. Example: `window.RAILWAY_API_BASE_URL = 'https://api.example.com';` Apna actual URL use karein. CORS mein website origin add karein. `chat.html` par naam, mobile, email ke baad text/image chat hai; Firebase-only mode mein chat nahi chalega. Old local demo chats migrate nahi hote. Real live test pending hai.
+
+## Complaint success and chat — local draft
+Successful complaint submission uses a 2-second minimum loading indicator and an animated 3-second success dialog before handoff to external chat using name/mobile/email. Connection failure offers chat retry without submitting the complaint twice. Returning chats require browser storage and the separately updated chat page. Live deployment and real end-to-end checks are pending.

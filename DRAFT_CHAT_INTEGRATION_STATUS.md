@@ -10,3 +10,6 @@ Teen project forms → 10-minute one-use VPS handoff → separate chat page and 
 
 ## Live check
 VPS handoff/CORS for chat target aur chat page/manager source markers live par check hue. StarkBet/Crorebet website origins VPS CORS mein missing hain; StarkBet production Vite API env missing aur Crorebet ki live static config blank thi. Crorebet local config fixed, deployment pending. User se final Firestore rules published confirmation, complete real-user flow aur Telegram test abhi pending.
+
+## Complaint success and returning chat — new local draft
+All three live website source trees and external chat page updated locally for complaint success countdown/handoff and project-scoped browser persistence. Project separation and existing same-project identity preserved. Builds and mocked browser tests passed; live Firebase/auth persistence, failure cases and deployment not yet tested. User reports previous external chat deployment working, but this new behavior is not deployed. Update chat page before websites; admin/chat-manager/VPS code unchanged for this feature.

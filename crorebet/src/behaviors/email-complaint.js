@@ -1,3 +1,4 @@
+import {showComplaintSuccess} from '../complaintSuccess.js';
 export default function initPage() {
 (function () {
             /* ---------- Menu ---------- */
@@ -175,11 +176,14 @@ export default function initPage() {
                                 crbFeedback.error((result && result.error) || 'Could not send your complaint. Please try again.');
                                 return;
                             }
+                            const profile = {name: document.getElementById('userName').value.trim(), mobile: document.getElementById('whatsapp').value.trim(), email: document.getElementById('email').value.trim()};
+                            showComplaintSuccess(profile);
+                            submitButton.disabled = true;
                             form.reset();
                             currentFile = null;
                             filePreview.classList.remove('show');
                             previewImg.src = '';
-                            crbFeedback.success('Your request was sent. Reference: ' + refCode);
+
                         });
                     });
                 });

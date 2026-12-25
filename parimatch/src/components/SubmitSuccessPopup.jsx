@@ -1,33 +1,16 @@
-export default function SubmitSuccessPopup({ open, onClose, onViewAll }) {
-  if (!open) return null
-  return (
-    <div className="overlay open" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-head">
-          <div className="modal-icon success">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-              <polyline points="22 4 12 14.01 9 11.01" />
-            </svg>
-          </div>
-          <div className="modal-title">
-            <h3>Complaint Submitted Successfully!</h3>
-            <p>Thank you for contacting us</p>
-          </div>
-          <button className="modal-close" onClick={onClose} aria-label="Close">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
-          </button>
-        </div>
-        <div className="modal-body">
-          <p><strong>Your complaint has been submitted successfully.</strong></p>
-          <p>Please wait a few seconds while our support team reviews your request and begins working on it. You can track the progress and status updates on the <strong>All Complains</strong> page at any time.</p>
-          <p>We appreciate your patience and will get back to you shortly.</p>
-        </div>
-        <div className="modal-actions">
-          <button className="btn secondary" onClick={onClose}>Continue</button>
-          <button className="btn primary" onClick={onViewAll}>View All Complains</button>
-        </div>
-      </div>
-    </div>
-  )
+import {useEffect,useRef,useState} from 'react'
+import {startChat} from '../projectChat'
+import './success-timer.css'
+export default function SubmitSuccessPopup({open,project,profile,base}) {
+ const [closing,setClosing]=useState(false),[failed,setFailed]=useState(''),started=useRef(false),latest=useRef(profile)
+ latest.current=profile
+ useEffect(()=>{
+  if(!open){started.current=false;setClosing(false);setFailed('');return}
+  const close=setTimeout(()=>setClosing(true),2700)
+  const transfer=setTimeout(async()=>{if(started.current)return;started.current=true;try{await startChat(project,base,latest.current)}catch(e){setFailed(e.message||'Unable to connect chat.');setClosing(false)}},3000)
+  return()=>{clearTimeout(close);clearTimeout(transfer)}
+ },[open,project,base])
+ async function retry(){setFailed('');setClosing(true);try{await startChat(project,base,latest.current)}catch(e){setFailed(e.message||'Unable to connect chat.');setClosing(false)}}
+ if(!open)return null
+ return <div className={'success-overlay'+(closing?' leaving':'')} role="dialog" aria-modal="true" aria-labelledby="success-title"><div className="success-box"><div className="success-check" aria-hidden="true">✓</div><h2 id="success-title">Complaint submitted!</h2><p>Your request was sent successfully.</p><p>{failed?'Your complaint is saved, but chat could not connect. Do not submit again.':'Opening support chat…'}</p>{failed?<><p role="alert">{failed}</p><button type="button" onClick={retry}>Retry chat</button><p><a href='/site/live-chat?manual=1'>Enter chat details manually</a></p></>:<div className="success-track" aria-label="Opening chat in 3 seconds"><span/></div>}</div></div>
 }

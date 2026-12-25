@@ -14,3 +14,6 @@
 
 ## Built-in chat (latest)
 Deploy ki ja rahi website (`Site/` ya root combined app) ke Vercel environment mein `VITE_API_BASE_URL` apne shared VPS ka HTTPS API origin rakhein aur redeploy karein. Exact website origin backend `ALLOWED_ORIGINS` mein ho. Live Chat par pehle naam, mobile aur email, phir text/image conversation milegi. Naya chat Firebase-only mode mein nahi chalega; purane browser-local demo messages migrate nahi hote. Updated backend aur admin bhi deploy karein; real live testing pending hai.
+
+## Complaint success and chat — local draft
+Successful complaint submission shows loading then a 3-second animated, non-dismissible success dialog and opens external chat using complaint name/mobile/email. Connection failure offers chat retry without submitting the complaint twice. Returning visitors resume a project-specific saved chat on the same browser if storage/Firebase session remains available. Update the chat page first; real live end-to-end checks remain pending.

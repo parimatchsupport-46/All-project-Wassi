@@ -27,7 +27,7 @@ export default function LiveChatComplain() {
         files: {}
       }
       await saveComplain(entry)
-      await new Promise(r => setTimeout(r, 4000))
+      await new Promise(r => setTimeout(r, 2500))
       setShowSuccess(true)
     } catch (err) { alert(err && err.message ? err.message : 'Submit failed') }
  finally { setSubmitting(false) }
@@ -54,12 +54,12 @@ export default function LiveChatComplain() {
               <div className="form-group complain-anim d8"><label>Message</label><input placeholder="Message" value={message} onChange={e=>setMessage(e.target.value)} required /></div>
             </div>
             <div className="form-actions complain-anim d9" style={{justifyContent:'center', marginTop:'24px'}}>
-              <button className="btn primary" type="submit" disabled={submitting}>{submitting ? <><span className="spin"></span> Submitting...</> : 'Submit Now'}</button>
+              <button className="btn primary" type="submit" disabled={submitting || showSuccess}>{submitting ? <><span className="spin"></span> Submitting...</> : 'Submit Now'}</button>
             </div>
           </form>
         </div>
       </main>
-      <SubmitSuccessPopup open={showSuccess} onClose={() => setShowSuccess(false)} onViewAll={() => navigate('/all-complains')} />
+      <SubmitSuccessPopup open={showSuccess} project="starkbet" profile={{name:userName,mobile,email}} base={import.meta.env.VITE_API_BASE_URL} />
       <footer><p>&copy; 2026 StarkBet Support. All rights reserved.</p></footer>
     </>
   )
